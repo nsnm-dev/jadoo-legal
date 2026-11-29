@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아이자두 공동육아 초대장</title>
+  <meta name="description" content="아이자두 공동육아 초대 링크를 열어 우리 아이의 4컷 습관 루틴과 칭찬 기록을 함께 관리해 보세요." />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .invite-shell {
+      max-width: 460px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+    }
+    .invite-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 28px 22px;
+      border: 1px solid rgba(35, 32, 29, 0.08);
+      box-shadow: 0 12px 32px rgba(35, 32, 29, 0.06);
+      text-align: center;
+    }
+    .invite-pill {
+      display: inline-block;
+      background: #FFF0EB;
+      color: #D94426;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .invite-title {
+      font-size: 22px;
+      line-height: 1.35;
+      margin: 0 0 10px;
+      color: #23201D;
+    }
+    .invite-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #6B645C;
+      margin: 0 0 20px;
+    }
+    .code-box {
+      background: #FAF8F5;
+      border: 1.5px dashed rgba(255, 100, 66, 0.4);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .code-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8C847B;
+      margin-bottom: 4px;
+    }
+    .code-value {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #23201D;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      background: #FF6442;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      background: #F5F2EC;
+      color: #23201D;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(35, 32, 29, 0.08);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-store {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      background: #FFFFFF;
+      color: #3E7B54;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(62, 123, 84, 0.3);
+      margin-top: 6px;
+    }
+    .invite-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #EEF7F2;
+      color: #2D6242;
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .copy-feedback {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2D7A56;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span>아이자두 (i-JaDo)</a>
+    </div>
+  </header>
+
+  <main class="invite-shell">
+    <section class="invite-card">
+      <span class="invite-pill">공동육아 가족 초대장</span>
+      <h1 class="invite-title">우리 아이 습관 기록을<br />함께 시작해 볼까요?</h1>
+      <p class="invite-desc">
+        아래 버튼을 누르면 아이자두 앱이 열리고<br />
+        초대 코드가 자동으로 입력됩니다.
+      </p>
+
+      <div class="code-box">
+        <div class="code-label">1회용 가족 초대 코드 (24시간 유효)</div>
+        <div id="invite-code" class="code-value">------</div>
+      </div>
+
+      <a id="open-app-btn" class="btn-primary" href="jadoo://invite">
+        아이자두 앱으로 바로 열기
+      </a>
+
+      <button id="copy-code-btn" class="btn-secondary" type="button">
+        초대 코드 복사하기
+      </button>
+      <div id="copy-feedback" class="copy-feedback"></div>
+
+      <a
+        class="btn-store"
+        href="https://play.google.com/store/apps/details?id=com.jadoo.app"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        아직 앱이 없다면? Google Play에서 설치하기
+      </a>
+
+      <div class="invite-note">
+        <strong>이미 가입해 사용 중이어도 괜찮아요!</strong><br />
+        로그아웃이나 회원 탈퇴 없이 링크로 들어오면, 기존 1인 임시 공간이 자동으로 깔끔하게 정리되고 배우자 가족 공간으로 바로 합류합니다.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 내쓸내만 (아이자두 · i-JaDo). 문의: developer.nsnm@gmail.com
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("code") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      var codeEl = document.getElementById("invite-code");
+      var openBtn = document.getElementById("open-app-btn");
+      var copyBtn = document.getElementById("copy-code-btn");
+      var feedbackEl = document.getElementById("copy-feedback");
+
+      var deepLink = raw ? "jadoo://invite?code=" + encodeURIComponent(raw) : "jadoo://invite";
+      if (raw) {
+        codeEl.textContent = raw;
+      } else {
+        codeEl.textContent = "코드 확인 필요";
+      }
+      openBtn.setAttribute("href", deepLink);
+
+      copyBtn.addEventListener("click", function () {
+        if (!raw) {
+          feedbackEl.textContent = "초대 코드가 링크에 포함되어 있지 않아요.";
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(raw).then(function () {
+            feedbackEl.textContent = "초대 코드 '" + raw + "'가 복사되었어요!";
+          }).catch(function () {
+            feedbackEl.textContent = "코드 '" + raw + "'를 직접 입력해 주세요.";
+          });
+        } else {
+          feedbackEl.textContent = "코드 '" + raw + "'를 직접 입력해 주세요.";
+        }
+      });
+
+      // Automatically attempt opening the installed app on mobile browsers
+      if (raw && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        setTimeout(function () {
+          window.location.href = deepLink;
+        }, 350);
+      }
+    })();
+  </script>
+</body>
+</html>
