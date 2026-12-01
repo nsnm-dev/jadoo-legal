@@ -97,7 +97,7 @@
 
       renderDoc(defaultDoc);
       if (syncNoteEl) {
-        syncNoteEl.textContent = `실시간 동기화됨 · 총 ${docs.length}개 버전 열람 가능`;
+        syncNoteEl.textContent = `최신 버전 · 총 ${docs.length}개 버전`;
       }
     } catch {
       // Static embedded v1.0.0 fallback remains visible cleanly

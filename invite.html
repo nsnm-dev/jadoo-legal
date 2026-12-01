@@ -123,6 +123,24 @@
       min-height: 18px;
       margin-bottom: 8px;
     }
+    .ios-note {
+      display: none;
+      background: #F4F7F4;
+      color: #2D5A3D;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .code-missing {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: #8C847B;
+      font-family: inherit;
+    }
   </style>
 </head>
 <body>
@@ -138,12 +156,17 @@
       <h1 class="invite-title">우리 아이 습관 기록을<br />함께 시작해 볼까요?</h1>
       <p class="invite-desc">
         아래 버튼을 누르면 아이자두 앱이 열리고<br />
-        초대 코드가 자동으로 입력됩니다.
+        초대 코드가 자동으로 들어가요.
       </p>
 
       <div class="code-box">
-        <div class="code-label">1회용 가족 초대 코드 (24시간 유효)</div>
+        <div class="code-label">가족 초대 코드 (24시간 유효)</div>
         <div id="invite-code" class="code-value">------</div>
+      </div>
+
+      <div id="ios-note" class="ios-note">
+        🍎 <strong>iOS(아이폰) 버전은 곧 만나실 수 있어요.</strong><br />
+        지금은 Android(Google Play)에서 먼저 쓸 수 있어요. 위 초대 코드를 복사해 두거나 Android 기기에서 열어 주세요.
       </div>
 
       <a id="open-app-btn" class="btn-primary" href="jadoo://invite">
@@ -156,17 +179,18 @@
       <div id="copy-feedback" class="copy-feedback"></div>
 
       <a
+        id="store-btn"
         class="btn-store"
         href="https://play.google.com/store/apps/details?id=com.jadoo.app"
         target="_blank"
         rel="noopener noreferrer"
       >
-        아직 앱이 없다면? Google Play에서 설치하기
+        아직 앱이 없다면 Google Play에서 설치하기
       </a>
 
       <div class="invite-note">
-        <strong>이미 가입해 사용 중이어도 괜찮아요!</strong><br />
-        로그아웃이나 회원 탈퇴 없이 링크로 들어오면, 기존 1인 임시 공간이 자동으로 깔끔하게 정리되고 배우자 가족 공간으로 바로 합류합니다.
+        <strong>이미 가입해 쓰고 있어도 괜찮아요.</strong><br />
+        로그아웃이나 탈퇴 없이 링크로 들어오면 배우자 가족 공간에 바로 합류해요.
       </div>
     </section>
   </main>
@@ -183,23 +207,23 @@
       var openBtn = document.getElementById("open-app-btn");
       var copyBtn = document.getElementById("copy-code-btn");
       var feedbackEl = document.getElementById("copy-feedback");
+      var iosNoteEl = document.getElementById("ios-note");
 
       var deepLink = raw ? "jadoo://invite?code=" + encodeURIComponent(raw) : "jadoo://invite";
       if (raw) {
         codeEl.textContent = raw;
       } else {
-        codeEl.textContent = "코드 확인 필요";
+        codeEl.textContent = "초대 링크에서 코드를 확인해 주세요";
+        codeEl.className = "code-missing";
+        copyBtn.style.display = "none";
       }
       openBtn.setAttribute("href", deepLink);
 
       copyBtn.addEventListener("click", function () {
-        if (!raw) {
-          feedbackEl.textContent = "초대 코드가 링크에 포함되어 있지 않아요.";
-          return;
-        }
+        if (!raw) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(raw).then(function () {
-            feedbackEl.textContent = "초대 코드 '" + raw + "'가 복사되었어요!";
+            feedbackEl.textContent = "초대 코드 '" + raw + "'를 복사했어요.";
           }).catch(function () {
             feedbackEl.textContent = "코드 '" + raw + "'를 직접 입력해 주세요.";
           });
@@ -208,8 +232,14 @@
         }
       });
 
-      // Automatically attempt opening the installed app on mobile browsers
-      if (raw && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+
+      if (isIOS) {
+        iosNoteEl.style.display = "block";
+        openBtn.style.display = "none";
+      } else if (raw && isAndroid) {
         setTimeout(function () {
           window.location.href = deepLink;
         }, 350);
