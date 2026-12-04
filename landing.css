@@ -143,20 +143,25 @@ a {
 }
 
 .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   text-decoration: none;
-  background: var(--coral-500);
-  color: #FFFFFF;
-  font-size: 0.875rem;
+  background: var(--surface);
+  color: var(--ink-900);
+  border: 1px solid rgba(35, 32, 29, 0.14);
+  font-size: 0.85rem;
   font-weight: 800;
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: var(--radius-full);
-  box-shadow: 0 4px 12px rgba(255, 100, 66, 0.24);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  box-shadow: 0 2px 8px rgba(35, 32, 29, 0.05);
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
 }
 
 .nav-cta:hover {
-  background: var(--coral-600);
+  background: var(--surface-subtle);
+  border-color: rgba(35, 32, 29, 0.24);
   transform: translateY(-1px);
 }
 
@@ -273,15 +278,56 @@ a {
   transform: translateY(-2px);
 }
 
+.btn-play-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  text-decoration: none;
+  background: #FFFFFF;
+  color: var(--ink-900);
+  border: 1px solid rgba(35, 32, 29, 0.16);
+  border-radius: 14px;
+  padding: 10px 22px 10px 18px;
+  box-shadow: 0 6px 20px rgba(35, 32, 29, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-play-badge:hover {
+  border-color: rgba(35, 32, 29, 0.28);
+  box-shadow: 0 10px 26px rgba(35, 32, 29, 0.12);
+  transform: translateY(-1px);
+}
+
+.play-badge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.play-badge-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-500);
+  letter-spacing: 0.01em;
+}
+
+.play-badge-main {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink-900);
+  letter-spacing: -0.02em;
+}
+
 .btn-secondary {
-  background: var(--surface);
+  background: var(--surface-subtle);
   color: var(--ink-900);
   border-color: var(--line);
-  box-shadow: var(--shadow-soft);
 }
 
 .btn-secondary:hover {
-  background: var(--surface-subtle);
+  background: var(--muted-bg);
   transform: translateY(-1px);
 }
 
@@ -345,12 +391,14 @@ a {
   background: var(--surface-subtle);
   border: 1px solid var(--line-light);
   aspect-ratio: 1 / 1;
+  cursor: pointer;
 }
 
 .demo-stage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.22s ease;
 }
 
 .demo-step-badge {
@@ -364,6 +412,151 @@ a {
   padding: 5px 12px;
   border-radius: var(--radius-full);
   border: 1px solid var(--coral-line);
+}
+
+.demo-loop-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-700);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-loop-toggle:hover {
+  background: #FFFFFF;
+}
+
+.demo-progress-track {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  pointer-events: none;
+}
+
+.demo-progress-seg {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+
+.demo-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--coral-500);
+}
+
+.demo-progress-seg.done .demo-progress-fill {
+  width: 100%;
+}
+
+.demo-progress-seg.active .demo-progress-fill {
+  animation: jadooStepFill 2.4s linear forwards;
+}
+
+.demo-stage.paused .demo-progress-seg.active .demo-progress-fill {
+  animation-play-state: paused;
+}
+
+@keyframes jadooStepFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ---------- Science & Developmental Psychology Section ---------- */
+.science-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.science-card {
+  container-type: inline-size;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.science-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.science-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.science-cite {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-400);
+}
+
+.science-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.38;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+  word-break: keep-all;
+}
+
+.science-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-500);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.science-apply {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-light);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  word-break: keep-all;
+}
+
+.science-apply-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 7px;
+  flex-shrink: 0;
 }
 
 .demo-panel {
@@ -689,7 +882,8 @@ a {
 }
 
 @media (max-width: 480px) {
-  .hero-actions .btn {
+  .hero-actions .btn,
+  .hero-actions .btn-play-badge {
     width: 100%;
   }
   .demo-steps {
@@ -702,8 +896,14 @@ a {
     scroll-behavior: auto;
   }
   .btn,
+  .btn-play-badge,
   .nav-cta,
-  .demo-step-btn {
+  .demo-step-btn,
+  .demo-stage img {
     transition: none;
+  }
+  .demo-progress-seg.active .demo-progress-fill {
+    animation: none;
+    width: 100%;
   }
 }
