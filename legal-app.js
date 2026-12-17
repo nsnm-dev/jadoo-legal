@@ -100,9 +100,9 @@
         syncNoteEl.textContent = `최신 버전 · 총 ${docs.length}개 버전`;
       }
     } catch {
-      // Static embedded v1.0.0 fallback remains visible cleanly
+      // Static embedded fallback remains visible cleanly
       if (syncNoteEl) {
-        syncNoteEl.textContent = "기본 게시본 표시 중 (v1.0.0)";
+        syncNoteEl.textContent = "기본 게시본 표시 중";
       }
     }
   }
