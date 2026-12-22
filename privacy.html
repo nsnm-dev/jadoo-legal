@@ -50,7 +50,7 @@
 
       <div id="doc-summary-wrap" class="summary-box">
         <strong id="doc-summary-title">v1.0.0 주요 개정 안내</strong>
-        <p id="doc-summary-body">최초 제정 (아동 최소 수집·얼굴 사진 비수집 원칙, Supabase/RevenueCat/AdMob/Sentry/PostHog 위탁·국외이전 고지, 즉시 영구 삭제 및 변경 이력 공개 포함)</p>
+        <p id="doc-summary-body">최초 제정 (아동 최소 수집·얼굴 사진 비수집 원칙, Supabase/RevenueCat/AdMob/Gemini/Sentry/PostHog 위탁·국외이전 고지, 추천 중복 방지 SHA-256 해시 보관, 즉시 영구 삭제 및 변경 이력 공개 포함)</p>
       </div>
 
       <div id="doc-body" class="doc-body">제1조 (개인정보의 처리 목적 및 최소 수집 항목)
@@ -61,11 +61,13 @@
 제2조 (보유 기간 및 즉시 영구 파기)
 1. 보호자 계정·자녀 프로필·루틴 및 성장 기록은 앱 하단 [전체] 탭의 회원 탈퇴 확정 즉시 유예 기간 없이 복구 불가능하게 영구 삭제(Hard Delete)됩니다.
 2. 전자상거래 결제 기록은 관계 법령에 따라 5년간 분리 보관 후 파기합니다.
+3. 친구 추천 혜택의 중복 수령을 막기 위해 로그인 계정 식별자를 단방향 해시(SHA-256)한 값과 추천인 가족 ID만 탈퇴 후에도 보관하며, 원문 식별자로 복원할 수 없습니다.
 
 제3조 (처리 위탁 및 국외 이전 고지)
 - Supabase Inc. (미국): 데이터베이스, 인증, 스토리지 호스팅 (TLS 1.3 암호화, RLS 가족 격리)
 - RevenueCat Inc. (미국): Google Play 인앱 결제 영수증 검증
 - Google LLC / AdMob (미국): 보호자 선택형 보상 광고 (아동 실행 화면 광고 미노출)
+- Google LLC / Gemini API (미국): 커뮤니티 Q&A 글의 AI 코치 답변 생성 (작성한 글의 제목·본문·자녀 개월 수만 전송, 이름·생년월일·사진 미전송)
 - Functional Software, Inc. / Sentry (미국): 앱 오류·크래시 진단 및 서비스 안정성 모니터링 (익명 식별자·오류 스택만 전송, 아동 정보·이메일 비수집)
 - PostHog Inc. (미국): 비식별 화면·기능 사용성 분석 (익명 UUID·화면/버튼 이벤트만 전송, 이메일·아동 정보·화면 녹화 비수집)
 
