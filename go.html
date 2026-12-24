@@ -199,7 +199,7 @@
       <div id="refBox" class="ref-box">
         <div class="ref-label">🎁 육아 친구 선물 · 두 가족 모두 15자두</div>
         <div id="refCodeValue" class="ref-code"></div>
-        <p class="ref-hint">앱 설치 후 <strong>하단 [전체] 탭 &gt; 육아 친구에게 15자두 선물하기</strong>에 위 코드를 입력하면<br/>두 가족 모두 15자두를 받아요.</p>
+        <p class="ref-hint">아래 버튼으로 앱을 설치하고 시작하면 <strong>두 가족 모두 15자두가 자동으로 들어가요.</strong><br/>(자동 적용되지 않으면 <strong>[전체] &gt; 육아 친구 선물</strong>에 위 코드를 입력해 주세요)</p>
         <button id="copyRefBtn" type="button" class="btn-copy">추천 코드 복사하기</button>
       </div>
 
@@ -270,7 +270,7 @@
         ref: {
           pill: "🎁 육아 친구의 15자두 선물이 도착했어요",
           title: "친구 선물로 시작하고<br/>15자두를 받아가세요",
-          desc: "위 추천 코드를 앱에 입력하면 친구 가족과 우리 가족 모두 15자두를 받아요."
+          desc: "아래 버튼으로 앱을 설치하고 시작하면 친구 가족과 우리 가족 모두 15자두를 자동으로 받아요."
         }
       };
 
@@ -308,7 +308,7 @@
         document.getElementById("openAppBtn").addEventListener("click", tryCopyRefSilent);
       }
 
-      var referrer = "utm_source=" + encodeURIComponent(src) + "&utm_medium=share" + (ref ? "&utm_content=" + encodeURIComponent(ref) : "");
+      var referrer = "utm_source=" + encodeURIComponent(src) + "&utm_medium=share" + (ref ? "&utm_content=" + encodeURIComponent(ref) + "&ref=" + encodeURIComponent(ref) : "");
       var playUrl = "https://play.google.com/store/apps/details?id=com.jadoo.app&referrer=" + encodeURIComponent(referrer);
       document.getElementById("playBtn").href = playUrl;
 

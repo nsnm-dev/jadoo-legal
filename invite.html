@@ -243,12 +243,20 @@
       var codeEl = document.getElementById("invite-code");
       var openBtn = document.getElementById("open-app-btn");
       var copyBtn = document.getElementById("copy-code-btn");
+      var storeBtn = document.getElementById("store-btn");
       var feedbackEl = document.getElementById("copy-feedback");
       var iosNoteEl = document.getElementById("ios-note");
 
       var deepLink = raw ? "jadoo://invite?code=" + encodeURIComponent(raw) : "jadoo://invite";
       if (raw) {
         codeEl.textContent = raw;
+        if (storeBtn) {
+          var invRef = "utm_source=family_invite&utm_medium=invite&invite=" + encodeURIComponent(raw);
+          storeBtn.setAttribute(
+            "href",
+            "https://play.google.com/store/apps/details?id=com.jadoo.app&referrer=" + encodeURIComponent(invRef)
+          );
+        }
       } else {
         codeEl.textContent = "초대 링크에서 코드를 확인해 주세요";
         codeEl.className = "code-missing";
