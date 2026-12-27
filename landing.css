@@ -1,9 +1,47 @@
 /* ==========================================================================
    아이자두 Official Responsive Landing Page Styles
-   Theme: Warm Picture Book Editorial (v3 SSOT via jadoo-tokens.css)
+   Theme: Warm Cream Editorial — Show, Don't Tell (SSOT tokens matched with app)
    ========================================================================== */
 
-@import url("./jadoo-tokens.css?v=1");
+:root {
+  --canvas: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-subtle: #F5F2EC;
+  --muted-bg: #F4F0E8;
+
+  --ink-900: #23201D;
+  --ink-700: #46423D;
+  --ink-500: #78736B;
+  --ink-400: #A09B93;
+
+  --coral-50: #FFF6F2;
+  --coral-100: #FFF0EB;
+  --coral-200: #FFDCD1;
+  --coral-500: #FF6442;
+  --coral-600: #E84E2E;
+
+  --sage-50: #F3FAF5;
+  --sage-100: #EEF5F0;
+  --sage-500: #3E7B54;
+  --sage-700: #265236;
+
+  --ochre-100: #FFF6E5;
+  --ochre-700: #B57416;
+
+  --line-light: rgba(35, 32, 29, 0.06);
+  --line: rgba(35, 32, 29, 0.09);
+  --coral-line: rgba(255, 100, 66, 0.24);
+  --sage-line: rgba(62, 123, 84, 0.22);
+
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --shadow-soft: 0 8px 28px rgba(35, 32, 29, 0.06);
+  --shadow-card: 0 14px 40px rgba(35, 32, 29, 0.08);
+  --shadow-phone: 0 28px 64px rgba(35, 32, 29, 0.16), 0 6px 18px rgba(35, 32, 29, 0.08);
+}
 
 *,
 *::before,
@@ -20,7 +58,7 @@ body {
   margin: 0;
   background-color: var(--canvas);
   color: var(--ink-900);
-  font-family: var(--font-sans);
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -64,11 +102,9 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 44px;
   text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-weight: 800;
+  font-size: 1.05rem;
   letter-spacing: -0.02em;
   color: var(--ink-900);
 }
@@ -100,10 +136,7 @@ a {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink-700);
-  padding: 10px 13px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
+  padding: 7px 12px;
   border-radius: var(--radius-full);
   transition: background-color 0.16s ease, color 0.16s ease;
 }
@@ -181,14 +214,12 @@ a {
 
 .section-title {
   margin: 10px 0 12px;
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.65rem);
+  line-height: 1.24;
+  font-weight: 900;
+  letter-spacing: -0.035em;
   color: var(--ink-900);
   word-break: keep-all;
-  text-wrap: balance;
 }
 
 .section-desc {
@@ -198,45 +229,35 @@ a {
   word-break: keep-all;
 }
 
-/* ---------- 1. Hero (Editorial Headline + 5-Flow Gallery) ---------- */
+/* ---------- 1. Hero (Headline + Official Google Play Badge + 5-Flow Gallery) ---------- */
 .hero {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(22px, 3.2vw, 38px) 20px clamp(40px, 5vw, 64px);
+  padding: clamp(32px, 5vw, 60px) 20px clamp(44px, 6vw, 80px);
 }
 
 .hero-top {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin-bottom: clamp(18px, 2.6vw, 26px);
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-bottom: clamp(24px, 3.6vw, 36px);
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   min-width: 0;
 }
 
 .hero-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1.3rem + 2.1vw, 2.75rem);
-  line-height: 1.26;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--ink-900);
-  word-break: keep-all;
-  text-wrap: balance;
-}
-
-.hero-sub {
   margin: 10px 0 0;
-  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
-  font-weight: 500;
-  color: var(--ink-500);
+  font-size: clamp(2.05rem, 1.4rem + 2.5vw, 3.15rem);
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--ink-900);
   word-break: keep-all;
 }
 
@@ -285,20 +306,19 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 44px;
-  padding: 9px 14px 9px 10px;
+  padding: 7px 13px 7px 8px;
   border-radius: var(--radius-full);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-700);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .gallery-pill:hover {
@@ -311,6 +331,7 @@ a {
   border-color: var(--coral-500);
   background: var(--coral-50);
   color: var(--ink-900);
+  box-shadow: 0 4px 14px rgba(255, 100, 66, 0.13);
 }
 
 .pill-num {
@@ -322,7 +343,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-sans);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", "Segoe UI", sans-serif;
   font-size: 12px;
   font-weight: 800;
   line-height: 1;
@@ -414,7 +435,7 @@ a {
   gap: 14px;
   opacity: 0.56;
   transform: scale(0.91);
-  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+  transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.24s ease;
   cursor: pointer;
 }
 
@@ -485,21 +506,14 @@ a {
 }
 
 .gallery-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   padding: 0;
   border: none;
   border-radius: var(--radius-full);
-  background: rgba(35, 32, 29, 0.18);
+  background: rgba(35, 32, 29, 0.16);
   cursor: pointer;
-  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-}
-
-.gallery-dot::after {
-  content: "";
-  position: absolute;
-  inset: -14px -8px;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
 }
 
 .gallery-dot.active {
@@ -551,7 +565,7 @@ a {
   text-align: center;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--ink-500);
+  color: var(--ink-400);
 }
 
 /* ---------- 2. 3 Steps ---------- */
@@ -563,9 +577,10 @@ a {
 
 .step-card {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-xl);
   overflow: hidden;
+  box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
 }
@@ -628,7 +643,7 @@ a {
   border-radius: 10px;
   background: var(--coral-100);
   color: var(--coral-600);
-  font-family: var(--font-sans);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", "Segoe UI", sans-serif;
   font-size: 0.8rem;
   font-weight: 800;
   line-height: 1;
@@ -661,9 +676,10 @@ a {
 
 .feature-card {
   background: var(--surface);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line-light);
   overflow: hidden;
+  box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
 }
@@ -751,9 +767,10 @@ a {
 
 .char-card {
   background: var(--surface);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   overflow: hidden;
+  box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
 }
@@ -761,6 +778,7 @@ a {
 .char-card--upcoming {
   border: 1.5px dashed rgba(35, 32, 29, 0.16);
   background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 6px 20px rgba(35, 32, 29, 0.04);
 }
 
 .char-portrait {
@@ -873,9 +891,10 @@ a {
 /* ---------- 5. Why Picture Book (Compressed Single Section) ---------- */
 .why-band {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-xl);
   padding: clamp(36px, 5.5vw, 60px) clamp(24px, 4.5vw, 48px);
+  box-shadow: var(--shadow-soft);
 }
 
 .why-header {
@@ -975,8 +994,9 @@ a {
 .faq-item {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: 18px 22px;
+  box-shadow: 0 4px 16px rgba(35, 32, 29, 0.04);
 }
 
 .faq-q {
@@ -1034,8 +1054,9 @@ a {
 .cta-band {
   background: linear-gradient(135deg, #FFF5F0 0%, #FFF9F2 100%);
   border: 1px solid var(--coral-line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: clamp(28px, 4.5vw, 48px) clamp(24px, 4vw, 48px);
+  box-shadow: var(--shadow-soft);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
@@ -1051,14 +1072,12 @@ a {
 
 .cta-band h2 {
   margin: 0 0 12px;
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.2rem);
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+  line-height: 1.24;
+  font-weight: 900;
+  letter-spacing: -0.035em;
   color: var(--ink-900);
   word-break: keep-all;
-  text-wrap: balance;
 }
 
 .cta-band p {
@@ -1077,9 +1096,10 @@ a {
 }
 
 .cta-visual {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--coral-line);
+  border: 1px solid rgba(255, 100, 66, 0.14);
+  box-shadow: 0 14px 32px rgba(35, 32, 29, 0.08);
   background: #FFF9F2;
 }
 
