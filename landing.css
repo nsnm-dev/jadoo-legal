@@ -91,7 +91,7 @@ a {
 .header-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 13px 20px;
+  padding: 6px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -146,144 +146,102 @@ a {
   color: var(--ink-900);
 }
 
-.nav-cta {
+/* Official Google Play Badge (exact 3.365:1 ratio, >= 1/4 height clear space) */
+.gp-badge-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
   text-decoration: none;
-  background: #1A1918;
-  color: #FFFFFF;
-  font-size: 0.85rem;
-  font-weight: 800;
-  padding: 8px 15px 8px 13px;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 14px rgba(35, 32, 29, 0.16);
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-  white-space: nowrap;
+  line-height: 0;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
-.nav-cta:hover {
-  background: #2C2926;
-  box-shadow: 0 6px 18px rgba(35, 32, 29, 0.22);
+.gp-badge-link:hover {
   transform: translateY(-1px);
+  opacity: 0.92;
 }
 
-/* ---------- Shared Section Wrappers ---------- */
+.gp-badge-link:active {
+  transform: translateY(0);
+}
+
+.gp-badge-link--sm {
+  padding: 10px;
+}
+
+.gp-badge-link--sm .gp-badge-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.gp-badge-link--lg {
+  padding: 14px;
+}
+
+.gp-badge-link--lg .gp-badge-img {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+
+/* ---------- Shared Section Wrappers (Generous Toss-style Spacing) ---------- */
 .section {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(44px, 6vw, 80px) 20px;
+  padding: clamp(64px, 8.5vw, 112px) 20px;
 }
 
 .section-header {
-  max-width: 660px;
-  margin: 0 auto clamp(26px, 4vw, 42px);
+  max-width: 680px;
+  margin: 0 auto clamp(34px, 5vw, 56px);
   text-align: center;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
-  border-radius: var(--radius-full);
-  background: var(--coral-100);
-  color: var(--coral-600);
-  font-size: 0.8125rem;
+.section-kicker,
+.hero-kicker {
+  margin: 0;
+  font-size: 0.9rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  color: var(--coral-600);
 }
 
-.eyebrow-sage {
-  background: var(--sage-100);
+.section-kicker--sage {
   color: var(--sage-700);
 }
 
 .section-title {
-  margin: 14px 0 10px;
-  font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.35rem);
-  line-height: 1.26;
+  margin: 10px 0 12px;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.65rem);
+  line-height: 1.24;
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--ink-900);
   word-break: keep-all;
 }
 
 .section-desc {
   margin: 0;
-  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.06rem);
+  font-size: clamp(0.98rem, 0.92rem + 0.35vw, 1.12rem);
   color: var(--ink-500);
   word-break: keep-all;
 }
 
-/* ---------- Official Google Play Badge Button ---------- */
-.btn-play-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 54px;
-  text-decoration: none;
-  background: #1A1918;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  padding: 10px 24px 10px 18px;
-  box-shadow: 0 8px 22px rgba(35, 32, 29, 0.16);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
-}
-
-.btn-play-badge:hover {
-  background: #2B2825;
-  box-shadow: 0 12px 28px rgba(35, 32, 29, 0.22);
-  transform: translateY(-1px);
-}
-
-.btn-play-badge:active {
-  transform: translateY(0);
-}
-
-.play-badge-icon {
-  flex-shrink: 0;
-  display: block;
-}
-
-.play-badge-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  line-height: 1.15;
-}
-
-.play-badge-sub {
-  font-size: 0.69rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
-  letter-spacing: 0.01em;
-}
-
-.play-badge-main {
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  letter-spacing: -0.02em;
-}
-
-/* ---------- 1. Hero (Headline + Horizontal Scrollable 5-Flow App Demo Gallery) ---------- */
+/* ---------- 1. Hero (Headline + Official Google Play Badge + 5-Flow Gallery) ---------- */
 .hero {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(22px, 3.6vw, 44px) 20px clamp(32px, 4.5vw, 60px);
+  padding: clamp(32px, 5vw, 60px) 20px clamp(44px, 6vw, 80px);
 }
 
 .hero-top {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px 28px;
-  margin-bottom: clamp(20px, 3vw, 28px);
+  gap: 16px 28px;
+  margin-bottom: clamp(24px, 3.6vw, 36px);
 }
 
 .hero-copy {
@@ -294,11 +252,11 @@ a {
 }
 
 .hero-title {
-  margin: 12px 0 0;
-  font-size: clamp(1.9rem, 1.35rem + 2.2vw, 2.95rem);
+  margin: 10px 0 0;
+  font-size: clamp(2.05rem, 1.4rem + 2.5vw, 3.15rem);
   line-height: 1.18;
   font-weight: 900;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   color: var(--ink-900);
   word-break: keep-all;
 }
@@ -311,6 +269,7 @@ a {
   display: flex;
   flex-shrink: 0;
   align-items: center;
+  margin: -14px;
 }
 
 /* Gallery Filter Pills & Controls */
@@ -567,13 +526,13 @@ a {
 
 .step-card {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 26px 24px;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .step-num {
@@ -615,9 +574,9 @@ a {
 
 .feature-card {
   background: var(--surface);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  padding: 24px 22px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line-light);
+  padding: 28px 24px;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
@@ -787,59 +746,44 @@ a {
 /* ---------- 5. Why Picture Book (Compressed Single Section) ---------- */
 .why-band {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-light);
   border-radius: var(--radius-xl);
-  padding: clamp(26px, 4.5vw, 44px) clamp(20px, 4vw, 38px);
+  padding: clamp(36px, 5.5vw, 60px) clamp(24px, 4.5vw, 48px);
   box-shadow: var(--shadow-soft);
 }
 
 .why-header {
   text-align: center;
   max-width: 640px;
-  margin: 0 auto clamp(24px, 3.5vw, 36px);
+  margin: 0 auto clamp(32px, 4.5vw, 48px);
 }
 
 .why-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .why-item {
   background: var(--canvas);
   border: 1px solid var(--line-light);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.why-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.why-tag {
-  display: inline-flex;
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  font-size: 0.74rem;
-  font-weight: 800;
-}
-
 .why-cite {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-400);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sage-700);
+  letter-spacing: -0.01em;
 }
 
 .why-item h3 {
   margin: 2px 0 0;
-  font-size: 1rem;
+  font-size: 1.06rem;
   line-height: 1.38;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -849,8 +793,8 @@ a {
 
 .why-item p {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.58;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--ink-500);
   word-break: keep-all;
 }
@@ -928,25 +872,26 @@ a {
   background: linear-gradient(135deg, #FFF5F0 0%, #FFF9F2 100%);
   border: 1px solid var(--coral-line);
   border-radius: var(--radius-xl);
-  padding: clamp(32px, 5vw, 54px) clamp(20px, 4vw, 44px);
+  padding: clamp(44px, 6.5vw, 72px) clamp(24px, 4vw, 48px);
   text-align: center;
   box-shadow: var(--shadow-soft);
 }
 
 .cta-band h2 {
-  margin: 0 0 10px;
-  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.24;
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--ink-900);
   word-break: keep-all;
 }
 
 .cta-band p {
-  margin: 0 auto 24px;
+  margin: 0 auto 20px;
   max-width: 520px;
-  color: var(--ink-700);
-  font-size: 0.98rem;
+  color: var(--ink-500);
+  font-size: 1.02rem;
   word-break: keep-all;
 }
 
@@ -954,12 +899,6 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.cta-note {
-  margin: 14px auto 0 !important;
-  font-size: 0.82rem !important;
-  color: var(--ink-500) !important;
 }
 
 /* ---------- Footer ---------- */
@@ -1064,11 +1003,6 @@ a {
 }
 
 @media (max-width: 480px) {
-  .hero-actions,
-  .hero-actions .btn-play-badge,
-  .cta-actions .btn-play-badge {
-    width: 100%;
-  }
   .demo-slide {
     flex: 0 0 232px;
   }
@@ -1088,8 +1022,7 @@ a {
   html {
     scroll-behavior: auto;
   }
-  .btn-play-badge,
-  .nav-cta,
+  .gp-badge-link,
   .gallery-pill,
   .demo-slide,
   .gallery-arrow {
