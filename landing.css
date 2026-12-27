@@ -64,6 +64,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  min-height: 44px;
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 700;
@@ -99,7 +100,10 @@ a {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink-700);
-  padding: 7px 12px;
+  padding: 10px 13px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border-radius: var(--radius-full);
   transition: background-color 0.16s ease, color 0.16s ease;
 }
@@ -194,38 +198,46 @@ a {
   word-break: keep-all;
 }
 
-/* ---------- 1. Hero (Headline + Official Google Play Badge + 5-Flow Gallery) ---------- */
+/* ---------- 1. Hero (Editorial Headline + 5-Flow Gallery) ---------- */
 .hero {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 60px) 20px clamp(44px, 6vw, 80px);
+  padding: clamp(22px, 3.2vw, 38px) 20px clamp(40px, 5vw, 64px);
 }
 
 .hero-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px 28px;
-  margin-bottom: clamp(24px, 3.6vw, 36px);
+  justify-content: center;
+  text-align: center;
+  margin-bottom: clamp(18px, 2.6vw, 26px);
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   min-width: 0;
 }
 
 .hero-title {
-  margin: 10px 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.35rem + 2.3vw, 2.95rem);
-  line-height: 1.25;
+  font-size: clamp(1.9rem, 1.3rem + 2.1vw, 2.75rem);
+  line-height: 1.26;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--ink-900);
   word-break: keep-all;
   text-wrap: balance;
+}
+
+.hero-sub {
+  margin: 10px 0 0;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  font-weight: 500;
+  color: var(--ink-500);
+  word-break: keep-all;
 }
 
 .hero-accent {
@@ -273,19 +285,20 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 13px 7px 8px;
+  min-height: 44px;
+  padding: 9px 14px 9px 10px;
   border-radius: var(--radius-full);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-700);
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
 .gallery-pill:hover {
@@ -472,14 +485,21 @@ a {
 }
 
 .gallery-dot {
-  width: 7px;
-  height: 7px;
+  position: relative;
+  width: 8px;
+  height: 8px;
   padding: 0;
   border: none;
   border-radius: var(--radius-full);
-  background: rgba(35, 32, 29, 0.16);
+  background: rgba(35, 32, 29, 0.18);
   cursor: pointer;
-  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.gallery-dot::after {
+  content: "";
+  position: absolute;
+  inset: -14px -8px;
 }
 
 .gallery-dot.active {
