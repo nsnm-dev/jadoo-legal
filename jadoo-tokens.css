@@ -1,0 +1,101 @@
+/* ==========================================================================
+   아이자두 Shared Web Design Tokens — Warm Picture Book Editorial (v3 SSOT)
+   Synchronized 1:1 with DESIGN.md and src/constants/tokens.ts.
+   ========================================================================== */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2") format("woff2");
+}
+
+:root {
+  /* Typography (2-family system: MaruBuri Display + Pretendard UI/Body) */
+  --font-display: "MaruBuri", Georgia, "AppleMyungjo", serif;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Base Warm Paper Surfaces */
+  --canvas: #FAF8F5;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F0E8;
+  --muted-bg: #EFEAE0;
+
+  /* Warm Charcoal Ink Scale (ink-500 = 6.14:1 on #FAF8F5) */
+  --ink-900: #23201D;
+  --ink-700: #46423D;
+  --ink-500: #635D55;
+  --ink-400: #7A746C;
+  --ink-300: #D5D0C7;
+
+  /* Brand Primary — 완숙 자두 코랄 (WCAG AA >= 4.58:1) */
+  --coral-50: #FFF6F2;
+  --coral-100: #FFF0EB;
+  --coral-soft: #FFF0EB;
+  --coral-200: #FAD6CA;
+  --coral-accent: #E85535; /* Non-text accent (icons, borders, progress bars only) */
+  --coral-500: #C93B1D;    /* Primary CTA bg (5.09:1 white) & brand text (4.80:1 canvas) */
+  --coral-600: #A82E15;    /* Hover/pressed CTA & coral-tint label text (6.17:1) */
+  --coral-700: #8E2712;    /* Secondary text on coral-tint surface (7.72:1) */
+
+  /* Semantic Status (WCAG AA >= 4.5:1) */
+  --sage-50: #F3FAF5;
+  --sage-100: #EEF5F0;
+  --sage-soft: #EEF5F0;
+  --sage-500: #2F6B46;
+  --sage-700: #1F4F32;
+
+  --ochre-100: #FFF4DE;
+  --ochre-500: #9A580A;
+  --ochre-700: #8A4E08;
+
+  --plum-100: #F8EAF0;
+  --plum-500: #762B4B;
+  --plum-700: #521A32;
+
+  --blue-100: #EEF4F8;
+  --blue-500: #3A5A70;
+  --blue-700: #263F50;
+
+  --danger-500: #C2311A;
+
+  /* Lines */
+  --line-light: rgba(35, 32, 29, 0.06);
+  --line: rgba(35, 32, 29, 0.09);
+  --line-strong: rgba(35, 32, 29, 0.14);
+  --coral-line: rgba(201, 59, 29, 0.26);
+  --sage-line: rgba(47, 107, 70, 0.24);
+
+  /* Consolidated 3-step Radius Scale + Pill */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Elevation (Use border OR shadow — never both) */
+  --shadow-soft: 0 4px 16px rgba(35, 32, 29, 0.06);
+  --shadow-card: 0 8px 26px rgba(35, 32, 29, 0.07);
+  --shadow-phone: 0 24px 56px rgba(35, 32, 29, 0.15), 0 6px 16px rgba(35, 32, 29, 0.07);
+}

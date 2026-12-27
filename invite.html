@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="우리 아이 기록, 같이 볼까요? — 아이자두 초대" />
   <meta name="twitter:description" content="초대 링크를 열어 우리 아이의 4컷 습관 그림책과 성장 기록을 함께 나눠 보세요." />
   <meta name="twitter:image" content="https://jadoo.nsnm.xyz/assets/og-invite.jpg" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
   <style>
     .invite-shell {
       max-width: 460px;
@@ -32,66 +32,67 @@
       padding: 0 18px 40px;
     }
     .invite-card {
-      background: #FFFFFF;
-      border-radius: 24px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
       padding: 28px 22px;
-      border: 1px solid rgba(35, 32, 29, 0.08);
-      box-shadow: 0 12px 32px rgba(35, 32, 29, 0.06);
+      border: 1px solid var(--line);
       text-align: center;
     }
     .invite-pill {
       display: inline-block;
-      background: #FFF0EB;
-      color: #D94426;
-      font-weight: 800;
+      background: var(--coral-100);
+      color: var(--coral-600);
+      font-weight: 700;
       font-size: 12px;
       padding: 5px 12px;
-      border-radius: 999px;
+      border-radius: var(--radius-full);
       margin-bottom: 12px;
     }
     .invite-title {
+      font-family: var(--font-display);
       font-size: 22px;
-      line-height: 1.35;
+      line-height: 1.38;
       margin: 0 0 10px;
-      color: #23201D;
+      color: var(--ink-900);
     }
     .invite-desc {
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.6;
-      color: #6B645C;
+      color: var(--ink-500);
       margin: 0 0 20px;
     }
     .code-box {
-      background: #FAF8F5;
-      border: 1.5px dashed rgba(255, 100, 66, 0.4);
-      border-radius: 16px;
+      background: var(--canvas);
+      border: 1.5px dashed var(--coral-line);
+      border-radius: var(--radius-md);
       padding: 14px;
       margin-bottom: 18px;
     }
     .code-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      color: #8C847B;
+      color: var(--ink-500);
       margin-bottom: 4px;
     }
     .code-value {
       font-size: 28px;
       font-weight: 900;
       letter-spacing: 4px;
-      color: #23201D;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink-900);
+      font-family: var(--font-mono);
     }
     .btn-primary {
       display: block;
       width: 100%;
       box-sizing: border-box;
-      background: #FF6442;
+      background: var(--coral-500);
       color: #FFFFFF;
       text-decoration: none;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 15px;
       padding: 15px 18px;
-      border-radius: 14px;
+      min-height: 48px;
+      border-radius: var(--radius-md);
       border: none;
       cursor: pointer;
       margin-bottom: 10px;
@@ -100,14 +101,15 @@
       display: block;
       width: 100%;
       box-sizing: border-box;
-      background: #F5F2EC;
-      color: #23201D;
+      background: var(--surface-subtle);
+      color: var(--ink-900);
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 14.5px;
       padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(35, 32, 29, 0.08);
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
       cursor: pointer;
       margin-bottom: 10px;
     }
@@ -117,7 +119,7 @@
     .store-install-label {
       font-size: 12px;
       font-weight: 700;
-      color: #8C847B;
+      color: var(--ink-500);
       margin-bottom: 8px;
     }
     .invite-note {
@@ -162,7 +164,7 @@
       font-size: 15px;
       font-weight: 700;
       letter-spacing: 0;
-      color: #8C847B;
+      color: var(--ink-500);
       font-family: inherit;
     }
   </style>
