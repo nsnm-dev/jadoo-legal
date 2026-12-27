@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="18~48개월 아이가 4컷 그림책을 보고 따라 하며 스스로 해내는 생활습관 앱." />
   <meta name="twitter:image" content="https://jadoo.nsnm.xyz/assets/og-main.jpg?v=2" />
 
-  <link rel="stylesheet" href="./landing.css?v=10" />
+  <link rel="stylesheet" href="./landing.css?v=11" />
 
   <script type="application/ld+json">
     {
@@ -118,7 +118,7 @@
 
       <!-- Gallery Filter / Quick-Jump Pills -->
       <div class="gallery-toolbar">
-        <div class="gallery-pills" role="tablist" aria-label="실제 앱 화면 데모 선택">
+        <div class="gallery-pills" id="galleryPills" role="tablist" aria-label="실제 앱 화면 데모 선택">
           <button type="button" class="gallery-pill active" role="tab" aria-selected="true" data-slide="0">
             <span class="pill-num">1</span>
             <span>4컷 그림책</span>
@@ -610,6 +610,7 @@
 
       var slides = Array.prototype.slice.call(track.querySelectorAll(".demo-slide"));
       var videos = slides.map(function (s) { return s.querySelector("video"); });
+      var pillsContainer = document.getElementById("galleryPills") || document.querySelector(".gallery-pills");
       var pills = Array.prototype.slice.call(document.querySelectorAll(".gallery-pill"));
       var dots = Array.prototype.slice.call(document.querySelectorAll(".gallery-dot"));
       var prevBtn = document.getElementById("galleryPrev");
@@ -624,6 +625,31 @@
       var scrollTimer = null;
       var rafPending = false;
       var didDrag = false;
+      var programmaticTargetIndex = null;
+      var programmaticTimer = null;
+
+      function clearProgrammaticLock() {
+        programmaticTargetIndex = null;
+        if (programmaticTimer) {
+          clearTimeout(programmaticTimer);
+          programmaticTimer = null;
+        }
+      }
+
+      function scrollPillIntoView(idx, instant) {
+        if (!pillsContainer) return;
+        var pill = pills[idx];
+        if (!pill) return;
+        var maxScroll = pillsContainer.scrollWidth - pillsContainer.clientWidth;
+        if (maxScroll <= 0) return;
+        var targetLeft =
+          pill.offsetLeft - (pillsContainer.clientWidth - pill.offsetWidth) / 2;
+        var clamped = Math.max(0, Math.min(maxScroll, targetLeft));
+        pillsContainer.scrollTo({
+          left: clamped,
+          behavior: instant || prefersReduced ? "auto" : "smooth"
+        });
+      }
 
       function syncControls() {
         if (counterEl) {
@@ -638,7 +664,7 @@
         }
       }
 
-      function setActiveSlide(idx, restartVideo) {
+      function setActiveSlide(idx, restartVideo, shouldScrollPill) {
         if (idx < 0 || idx >= slides.length) return;
         var changed = idx !== activeIndex;
         activeIndex = idx;
@@ -674,6 +700,10 @@
           dot.setAttribute("aria-selected", isAct ? "true" : "false");
         });
 
+        if (shouldScrollPill || changed) {
+          scrollPillIntoView(idx, false);
+        }
+
         syncControls();
       }
 
@@ -684,11 +714,14 @@
 
       function scrollToSlide(idx) {
         if (idx < 0 || idx >= slides.length) return;
+        clearProgrammaticLock();
+        programmaticTargetIndex = idx;
+        programmaticTimer = setTimeout(clearProgrammaticLock, 650);
         track.scrollTo({
           left: getSlideTargetLeft(idx),
           behavior: prefersReduced ? "auto" : "smooth"
         });
-        setActiveSlide(idx, true);
+        setActiveSlide(idx, true, true);
       }
 
       function getClosestIndex() {
@@ -708,10 +741,20 @@
 
       function detectClosestSlide(restartVideo) {
         var bestIdx = getClosestIndex();
+        if (programmaticTargetIndex !== null) {
+          if (bestIdx === programmaticTargetIndex) {
+            clearProgrammaticLock();
+          } else {
+            return;
+          }
+        }
         if (bestIdx !== activeIndex) {
-          setActiveSlide(bestIdx, restartVideo);
+          setActiveSlide(bestIdx, restartVideo, true);
         }
       }
+
+      track.addEventListener("touchstart", clearProgrammaticLock, { passive: true });
+      track.addEventListener("wheel", clearProgrammaticLock, { passive: true });
 
       track.addEventListener("scroll", function () {
         if (!rafPending) {
@@ -723,15 +766,21 @@
         }
         if (scrollTimer) clearTimeout(scrollTimer);
         scrollTimer = setTimeout(function () {
+          clearProgrammaticLock();
           detectClosestSlide(true);
-        }, 120);
+        }, 140);
       }, { passive: true });
 
       if ("onscrollend" in window) {
         track.addEventListener("scrollend", function () {
+          clearProgrammaticLock();
           detectClosestSlide(true);
         });
       }
+
+      window.addEventListener("resize", function () {
+        scrollPillIntoView(activeIndex, true);
+      });
 
       // Desktop mouse drag with snappy 1-card paging
       var isPointerDown = false;
@@ -741,6 +790,7 @@
 
       track.addEventListener("mousedown", function (e) {
         if (e.button !== 0) return;
+        clearProgrammaticLock();
         isPointerDown = true;
         didDrag = false;
         dragStartX = e.clientX;
@@ -831,7 +881,7 @@
         });
       }
 
-      setActiveSlide(0, false);
+      setActiveSlide(0, false, false);
     })();
   </script>
 </body>

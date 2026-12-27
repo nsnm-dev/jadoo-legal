@@ -283,12 +283,18 @@ a {
 }
 
 .gallery-pills {
+  position: relative;
   display: flex;
   align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
   gap: 8px;
   overflow-x: auto;
   max-width: 100%;
   padding-bottom: 2px;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 16px;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -1016,7 +1022,9 @@ a {
     margin: 0 -20px 14px;
   }
   .gallery-pills {
-    padding: 2px 20px;
+    width: 100%;
+    padding: 4px 20px;
+    scroll-padding-inline: 20px;
   }
   .gallery-controls {
     display: none;
@@ -1065,7 +1073,8 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .gallery-pills {
     scroll-behavior: auto;
   }
   .gp-badge-link,
