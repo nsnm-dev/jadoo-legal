@@ -1,5 +1,5 @@
 /* ==========================================================================
-   아이자두 (i-JaDo) Official Responsive Landing Page Styles
+   아이자두 Official Responsive Landing Page Styles
    Theme: Warm Cream Editorial — Show, Don't Tell (SSOT tokens matched with app)
    ========================================================================== */
 
@@ -913,10 +913,48 @@ a {
   background: var(--canvas);
   border: 1px solid var(--line-light);
   border-radius: var(--radius-lg);
-  padding: 24px 22px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+}
+
+.why-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-light);
+  background: var(--surface-subtle);
+}
+
+.why-media--bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why-media--grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, #F1F8F3 0%, #E3F0E7 100%);
+}
+
+.why-media--grid img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(35, 32, 29, 0.10);
+  background: #FFFFFF;
+}
+
+.why-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .why-cite {
@@ -1017,14 +1055,24 @@ a {
   background: linear-gradient(135deg, #FFF5F0 0%, #FFF9F2 100%);
   border: 1px solid var(--coral-line);
   border-radius: var(--radius-xl);
-  padding: clamp(44px, 6.5vw, 72px) clamp(24px, 4vw, 48px);
-  text-align: center;
+  padding: clamp(28px, 4.5vw, 48px) clamp(24px, 4vw, 48px);
   box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 44px);
+}
+
+.cta-copy {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .cta-band h2 {
   margin: 0 0 12px;
-  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+  font-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
   line-height: 1.24;
   font-weight: 900;
   letter-spacing: -0.035em;
@@ -1033,17 +1081,32 @@ a {
 }
 
 .cta-band p {
-  margin: 0 auto 20px;
-  max-width: 520px;
+  margin: 0 0 18px;
+  max-width: 460px;
   color: var(--ink-500);
-  font-size: 1.02rem;
+  font-size: 1rem;
   word-break: keep-all;
 }
 
 .cta-actions {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  margin-left: -14px;
+}
+
+.cta-visual {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 100, 66, 0.14);
+  box-shadow: 0 14px 32px rgba(35, 32, 29, 0.08);
+  background: #FFF9F2;
+}
+
+.cta-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ---------- Footer ---------- */
@@ -1155,6 +1218,21 @@ a {
   .characters-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+  }
+  .cta-band {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cta-visual {
+    order: -1;
+  }
+  .cta-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .cta-actions {
+    justify-content: center;
+    margin-left: 0;
   }
 }
 
