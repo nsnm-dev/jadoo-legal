@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="18~48개월 아이가 4컷 그림책을 보고 따라 하며 스스로 해내는 생활습관 앱." />
   <meta name="twitter:image" content="https://jadoo.nsnm.xyz/assets/og-main.jpg?v=2" />
 
-  <link rel="stylesheet" href="./landing.css?v=7" />
+  <link rel="stylesheet" href="./landing.css?v=8" />
 
   <script type="application/ld+json">
     {
@@ -87,64 +87,95 @@
   </header>
 
   <main>
-    <!-- 1. Hero: One-Sentence Headline + Real App Flow Demo as Protagonist -->
+    <!-- 1. Hero: One-Sentence Headline + Horizontal Scrollable Real App Demo Gallery (5 Flows) -->
     <section class="hero" id="hero">
-      <div class="hero-grid">
+      <div class="hero-top">
         <div class="hero-copy">
           <span class="eyebrow">18~48개월 생활습관 4컷 그림책</span>
           <h1 class="hero-title">
-            잔소리 대신,<br />
-            <span class="hero-accent">그림책 친구</span>와 혼자 척척!
+            잔소리 대신, <span class="hero-accent">그림책 친구</span>와 혼자 척척!
           </h1>
-
-          <div class="hero-actions">
-            <a
-              class="btn-play-badge"
-              href="https://play.google.com/store/apps/details?id=com.jadoo.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Google Play에서 아이자두 다운로드하기"
-            >
-              <svg class="play-badge-icon" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M3.41 1.78 Q3 2.07 3 3.1 V20.9 Q3 21.93 3.41 22.22 L13.64 12 Z"/>
-                <path fill="#34A853" d="M3.41 1.78 Q3.83 1.49 4.65 1.95 L16.87 8.76 L13.64 12 Z"/>
-                <path fill="#FBBC05" d="M16.87 8.76 L20.6 10.84 Q22.68 12 20.6 13.16 L16.87 15.24 L13.64 12 Z"/>
-                <path fill="#EA4335" d="M13.64 12 L16.87 15.24 L4.65 22.05 Q3.83 22.51 3.41 22.22 Z"/>
-              </svg>
-              <span class="play-badge-text">
-                <span class="play-badge-sub">다운로드하기</span>
-                <span class="play-badge-main">Google Play</span>
-              </span>
-            </a>
-          </div>
-
-          <!-- Interactive Video Chapter Sync Pills (Actual App Flow) -->
-          <div class="demo-chapters" role="group" aria-label="실제 앱 사용 장면 구간 이동">
-            <button type="button" class="chapter-pill active" data-time="0" aria-pressed="true">
-              <span class="chapter-num">1</span>
-              <span class="chapter-label">홈에서 그림책 켜기</span>
-            </button>
-            <button type="button" class="chapter-pill" data-time="1.6" aria-pressed="false">
-              <span class="chapter-num">2</span>
-              <span class="chapter-label">4컷 보며 따라 하기</span>
-            </button>
-            <button type="button" class="chapter-pill" data-time="8.9" aria-pressed="false">
-              <span class="chapter-num">3</span>
-              <span class="chapter-label">혼자 해냈어요! 칭찬</span>
-            </button>
-            <button type="button" class="chapter-pill" data-time="11.5" aria-pressed="false">
-              <span class="chapter-num">4</span>
-              <span class="chapter-label">오늘 완료 자동 기록</span>
-            </button>
-          </div>
         </div>
 
-        <div class="hero-demo-col">
-          <div class="phone-stage">
+        <div class="hero-actions">
+          <a
+            class="btn-play-badge"
+            href="https://play.google.com/store/apps/details?id=com.jadoo.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Google Play에서 아이자두 다운로드하기"
+          >
+            <svg class="play-badge-icon" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.41 1.78 Q3 2.07 3 3.1 V20.9 Q3 21.93 3.41 22.22 L13.64 12 Z"/>
+              <path fill="#34A853" d="M3.41 1.78 Q3.83 1.49 4.65 1.95 L16.87 8.76 L13.64 12 Z"/>
+              <path fill="#FBBC05" d="M16.87 8.76 L20.6 10.84 Q22.68 12 20.6 13.16 L16.87 15.24 L13.64 12 Z"/>
+              <path fill="#EA4335" d="M13.64 12 L16.87 15.24 L4.65 22.05 Q3.83 22.51 3.41 22.22 Z"/>
+            </svg>
+            <span class="play-badge-text">
+              <span class="play-badge-sub">다운로드하기</span>
+              <span class="play-badge-main">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Gallery Filter / Quick-Jump Pills -->
+      <div class="gallery-toolbar">
+        <div class="gallery-pills" role="tablist" aria-label="실제 앱 화면 데모 선택">
+          <button type="button" class="gallery-pill active" role="tab" aria-selected="true" data-slide="0">
+            <span class="pill-num">1</span>
+            <span>4컷 그림책</span>
+          </button>
+          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="1">
+            <span class="pill-num">2</span>
+            <span>캐릭터 옷장</span>
+          </button>
+          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="2">
+            <span class="pill-num">3</span>
+            <span>4컷 벽그림</span>
+          </button>
+          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="3">
+            <span class="pill-num">4</span>
+            <span>스스로 졸업장</span>
+          </button>
+          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="4">
+            <span class="pill-num">5</span>
+            <span>오늘 육아 토스</span>
+          </button>
+        </div>
+
+        <div class="gallery-controls">
+          <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 5</span>
+          <button
+            type="button"
+            id="heroVideoToggle"
+            class="video-control-btn"
+            aria-label="현재 데모 영상 일시정지"
+            aria-pressed="false"
+          >
+            일시정지
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scroll-Snap Phone Video Gallery -->
+      <div class="demo-gallery-wrap">
+        <button
+          type="button"
+          class="gallery-arrow gallery-arrow--prev"
+          id="galleryPrev"
+          aria-label="이전 앱 데모 영상 보기"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div class="demo-gallery-track" id="demoGalleryTrack" tabindex="0" aria-label="실제 앱 사용 영상 가로 갤러리">
+          <article class="demo-slide is-active" data-index="0">
             <div class="phone-frame">
               <div class="phone-screen">
                 <video
-                  id="heroDemoVideo"
                   class="phone-video"
                   src="./assets/hero-demo.mp4"
                   poster="./assets/hero-demo-poster.jpg"
@@ -152,26 +183,115 @@
                   muted
                   loop
                   playsinline
-                  preload="metadata"
-                  aria-label="아이자두 실제 앱 사용 화면: 홈에서 손 씻기 4컷 그림책을 열어 4장면을 넘기고 혼자 해냈어요 칭찬 완료 후 홈에 기록되는 모습"
+                  preload="auto"
+                  aria-label="실제 앱 화면: 홈에서 손 씻기 4컷 그림책을 열어 4장면을 넘기고 혼자 해냈어요 칭찬 완료 후 홈에 기록되는 흐름"
                 ></video>
               </div>
             </div>
-            <div class="phone-meta-row">
-              <p class="phone-caption">실제 앱 실행 화면 · 손 씻기 4컷 완료 흐름</p>
-              <button
-                type="button"
-                id="heroVideoToggle"
-                class="video-control-btn"
-                aria-label="데모 영상 일시정지"
-                aria-pressed="false"
-              >
-                일시정지
-              </button>
+            <div class="slide-caption">
+              <span class="slide-title">4컷 그림책 따라 하기</span>
+              <span class="slide-sub">4장면 보고 ‘혼자 해냈어요!’까지</span>
             </div>
-          </div>
+          </article>
+
+          <article class="demo-slide" data-index="1">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <video
+                  class="phone-video"
+                  src="./assets/demo-closet.mp4"
+                  poster="./assets/demo-closet-poster.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="실제 앱 화면: 캐릭터 옷장에서 몽이 춤 영상을 미리 보고 주인공으로 선택하면 홈 그림책이 바뀌는 흐름"
+                ></video>
+              </div>
+            </div>
+            <div class="slide-caption">
+              <span class="slide-title">캐릭터 &amp; 의상 옷장</span>
+              <span class="slide-sub">단짝 친구 춤 미리보고 바로 변경</span>
+            </div>
+          </article>
+
+          <article class="demo-slide" data-index="2">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <video
+                  class="phone-video"
+                  src="./assets/demo-poster.mp4"
+                  poster="./assets/demo-poster-poster.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="실제 앱 화면: 손 씻기 상세에서 아이 이름과 캐릭터가 담긴 붙여두는 4컷 벽그림 미리보기 흐름"
+                ></video>
+              </div>
+            </div>
+            <div class="slide-caption">
+              <span class="slide-title">붙여두는 4컷 벽그림</span>
+              <span class="slide-sub">욕실·현관에 붙여두는 우리 아이 4컷</span>
+            </div>
+          </article>
+
+          <article class="demo-slide" data-index="3">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <video
+                  class="phone-video"
+                  src="./assets/demo-diploma.mp4"
+                  poster="./assets/demo-diploma-poster.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="실제 앱 화면: 성장 기록에서 양치하기 스스로 졸업을 축하하고 스스로 졸업장 카드를 여는 흐름"
+                ></video>
+              </div>
+            </div>
+            <div class="slide-caption">
+              <span class="slide-title">스스로 졸업장</span>
+              <span class="slide-sub">혼자 해낸 습관을 골드 졸업장으로 축하</span>
+            </div>
+          </article>
+
+          <article class="demo-slide" data-index="4">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <video
+                  class="phone-video"
+                  src="./assets/demo-handoff.mp4"
+                  poster="./assets/demo-handoff-poster.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="실제 앱 화면: 홈에서 수신된 육아 토스를 확인하고 한 줄 팁을 담아 배우자에게 오늘 루틴을 토스하는 흐름"
+                ></video>
+              </div>
+            </div>
+            <div class="slide-caption">
+              <span class="slide-title">오늘 육아 토스</span>
+              <span class="slide-sub">한 줄 팁과 루틴을 배우자에게 바로 토스</span>
+            </div>
+          </article>
         </div>
+
+        <button
+          type="button"
+          class="gallery-arrow gallery-arrow--next"
+          id="galleryNext"
+          aria-label="다음 앱 데모 영상 보기"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
       </div>
+
+      <p class="gallery-hint">옆으로 밀거나 위 버튼을 눌러 실제 앱 화면을 넘겨보세요</p>
     </section>
 
     <!-- 2. 세 단계로 시작하기 -->
@@ -496,79 +616,144 @@
 
   <script>
     (function () {
-      var video = document.getElementById("heroDemoVideo");
+      var track = document.getElementById("demoGalleryTrack");
+      if (!track) return;
+
+      var slides = Array.prototype.slice.call(track.querySelectorAll(".demo-slide"));
+      var videos = slides.map(function (s) { return s.querySelector("video"); });
+      var pills = Array.prototype.slice.call(document.querySelectorAll(".gallery-pill"));
+      var prevBtn = document.getElementById("galleryPrev");
+      var nextBtn = document.getElementById("galleryNext");
       var toggleBtn = document.getElementById("heroVideoToggle");
-      var pills = document.querySelectorAll(".chapter-pill");
-      if (!video) return;
+      var counterEl = document.getElementById("galleryCounter");
 
       var prefersReduced =
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var activeIndex = 0;
+      var userPaused = prefersReduced;
+      var scrollTimer = null;
 
-      var chapters = [
-        { start: 0, end: 1.55 },
-        { start: 1.55, end: 8.85 },
-        { start: 8.85, end: 11.45 },
-        { start: 11.45, end: 99 }
-      ];
+      function syncControls() {
+        if (counterEl) {
+          counterEl.textContent = (activeIndex + 1) + " / " + slides.length;
+        }
+        if (prevBtn) prevBtn.disabled = activeIndex <= 0;
+        if (nextBtn) nextBtn.disabled = activeIndex >= slides.length - 1;
+        if (toggleBtn) {
+          toggleBtn.textContent = userPaused ? "재생" : "일시정지";
+          toggleBtn.setAttribute("aria-label", userPaused ? "현재 데모 영상 재생" : "현재 데모 영상 일시정지");
+          toggleBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        }
+      }
 
-      function setActiveChapter(idx) {
+      function setActiveSlide(idx, restartVideo) {
+        if (idx < 0 || idx >= slides.length) return;
+        var changed = idx !== activeIndex;
+        activeIndex = idx;
+
+        slides.forEach(function (slide, i) {
+          var isAct = i === idx;
+          slide.classList.toggle("is-active", isAct);
+          var v = videos[i];
+          if (!v) return;
+          if (isAct) {
+            if (restartVideo && changed) {
+              try { v.currentTime = 0; } catch (e) {}
+            }
+            if (!userPaused) {
+              v.play().catch(function () {});
+            } else {
+              v.pause();
+            }
+          } else {
+            v.pause();
+          }
+        });
+
         pills.forEach(function (pill, i) {
           var isAct = i === idx;
           pill.classList.toggle("active", isAct);
-          pill.setAttribute("aria-pressed", isAct ? "true" : "false");
+          pill.setAttribute("aria-selected", isAct ? "true" : "false");
         });
+
+        syncControls();
       }
 
-      function syncToggleUI() {
-        if (!toggleBtn) return;
-        var paused = video.paused;
-        toggleBtn.textContent = paused ? "재생" : "일시정지";
-        toggleBtn.setAttribute("aria-label", paused ? "데모 영상 재생" : "데모 영상 일시정지");
-        toggleBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      function scrollToSlide(idx) {
+        if (idx < 0 || idx >= slides.length) return;
+        var slide = slides[idx];
+        var targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+        track.scrollTo({
+          left: Math.max(0, targetLeft),
+          behavior: prefersReduced ? "auto" : "smooth"
+        });
+        setActiveSlide(idx, true);
       }
 
-      video.addEventListener("timeupdate", function () {
-        var t = video.currentTime || 0;
-        for (var i = 0; i < chapters.length; i++) {
-          if (t >= chapters[i].start && t < chapters[i].end) {
-            setActiveChapter(i);
-            break;
+      function detectClosestSlide() {
+        var trackCenter = track.scrollLeft + track.clientWidth / 2;
+        var bestIdx = activeIndex;
+        var bestDist = Infinity;
+        slides.forEach(function (slide, i) {
+          var slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+          var dist = Math.abs(slideCenter - trackCenter);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
           }
+        });
+        if (bestIdx !== activeIndex) {
+          setActiveSlide(bestIdx, true);
         }
-      });
+      }
 
-      video.addEventListener("play", syncToggleUI);
-      video.addEventListener("pause", syncToggleUI);
+      track.addEventListener("scroll", function () {
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(detectClosestSlide, 70);
+      }, { passive: true });
 
       pills.forEach(function (pill, idx) {
         pill.addEventListener("click", function () {
-          var target = parseFloat(pill.getAttribute("data-time") || "0");
-          if (!isNaN(target)) {
-            video.currentTime = target;
-            setActiveChapter(idx);
-            video.play().catch(function () {});
+          scrollToSlide(idx);
+        });
+      });
+
+      slides.forEach(function (slide, idx) {
+        slide.addEventListener("click", function () {
+          if (idx !== activeIndex) {
+            scrollToSlide(idx);
           }
         });
       });
 
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          if (video.paused) {
-            video.play().catch(function () {});
-          } else {
-            video.pause();
-          }
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          scrollToSlide(Math.max(0, activeIndex - 1));
         });
       }
 
-      if (prefersReduced) {
-        video.pause();
-        syncToggleUI();
-      } else {
-        video.play().catch(function () {
-          syncToggleUI();
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          scrollToSlide(Math.min(slides.length - 1, activeIndex + 1));
         });
       }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          userPaused = !userPaused;
+          var v = videos[activeIndex];
+          if (v) {
+            if (userPaused) {
+              v.pause();
+            } else {
+              v.play().catch(function () {});
+            }
+          }
+          syncControls();
+        });
+      }
+
+      setActiveSlide(0, false);
     })();
   </script>
 </body>
