@@ -97,12 +97,12 @@
 
       renderDoc(defaultDoc);
       if (syncNoteEl) {
-        syncNoteEl.textContent = `최신 버전 · 총 ${docs.length}개 버전`;
+        syncNoteEl.textContent = `최신 버전을 보고 있어요`;
       }
     } catch {
       // Static embedded fallback remains visible cleanly
       if (syncNoteEl) {
-        syncNoteEl.textContent = "기본 게시본 표시 중";
+        syncNoteEl.textContent = "지금 보고 있는 버전이에요";
       }
     }
   }
