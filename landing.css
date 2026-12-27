@@ -377,7 +377,7 @@ a {
   color: var(--ink-900);
 }
 
-/* Horizontal Scroll-Snap Phone Gallery */
+/* Horizontal Scroll-Snap Phone Gallery (Snappy 1-by-1 Card Paging) */
 .demo-gallery-wrap {
   position: relative;
   margin: 0 -20px;
@@ -386,14 +386,25 @@ a {
 .demo-gallery-track {
   display: flex;
   align-items: flex-start;
-  gap: clamp(16px, 2.4vw, 28px);
+  gap: clamp(20px, 2.8vw, 34px);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 50%;
   scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 12px max(20px, calc(50% - 134px)) 24px;
+  touch-action: pan-x pan-y;
+  padding: 16px max(20px, calc(50% - 160px)) 28px;
   scrollbar-width: none;
   outline: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.demo-gallery-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 .demo-gallery-track::-webkit-scrollbar {
@@ -401,32 +412,33 @@ a {
 }
 
 .demo-slide {
-  flex: 0 0 268px;
+  flex: 0 0 320px;
   scroll-snap-align: center;
+  scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  opacity: 0.62;
-  transform: scale(0.93);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  gap: 14px;
+  opacity: 0.56;
+  transform: scale(0.91);
+  transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.24s ease;
   cursor: pointer;
 }
 
 .demo-slide.is-active {
   opacity: 1;
   transform: scale(1);
-  cursor: default;
+  cursor: grab;
 }
 
 .phone-frame {
   width: 100%;
-  padding: 9px;
-  border-radius: 38px;
+  padding: 10px;
+  border-radius: 44px;
   background: #1E1C1A;
-  box-shadow: 0 14px 36px rgba(35, 32, 29, 0.12);
+  box-shadow: 0 16px 38px rgba(35, 32, 29, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  transition: box-shadow 0.28s ease;
+  transition: box-shadow 0.3s ease;
 }
 
 .demo-slide.is-active .phone-frame {
@@ -435,7 +447,7 @@ a {
 
 .phone-screen {
   position: relative;
-  border-radius: 29px;
+  border-radius: 34px;
   overflow: hidden;
   background: var(--canvas);
   aspect-ratio: 540 / 1168;
@@ -445,6 +457,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
 }
 
 .slide-caption {
@@ -452,22 +465,46 @@ a {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 2px;
-  padding: 0 6px;
+  gap: 3px;
+  padding: 0 8px;
 }
 
 .slide-title {
-  font-size: 0.92rem;
+  font-size: 0.98rem;
   font-weight: 800;
   color: var(--ink-900);
   letter-spacing: -0.02em;
 }
 
 .slide-sub {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-500);
   word-break: keep-all;
+}
+
+.gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.gallery-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: rgba(35, 32, 29, 0.16);
+  cursor: pointer;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.gallery-dot.active {
+  width: 24px;
+  background: var(--coral-500);
 }
 
 .gallery-arrow {
@@ -988,10 +1025,11 @@ a {
     display: none;
   }
   .demo-slide {
-    flex: 0 0 246px;
+    flex: 0 0 296px;
   }
   .demo-gallery-track {
-    padding: 8px max(20px, calc(50% - 123px)) 20px;
+    gap: 18px;
+    padding: 10px max(20px, calc(50% - 148px)) 22px;
   }
   .steps-grid {
     grid-template-columns: 1fr;
@@ -1004,10 +1042,18 @@ a {
 
 @media (max-width: 480px) {
   .demo-slide {
-    flex: 0 0 232px;
+    flex: 0 0 min(296px, 78vw);
   }
   .demo-gallery-track {
-    padding: 8px max(16px, calc(50% - 116px)) 18px;
+    gap: 14px;
+    padding: 10px max(16px, calc(50% - min(148px, 39vw))) 20px;
+  }
+  .phone-frame {
+    padding: 9px;
+    border-radius: 40px;
+  }
+  .phone-screen {
+    border-radius: 31px;
   }
   .char-body {
     padding: 12px 12px 14px;
@@ -1024,6 +1070,7 @@ a {
   }
   .gp-badge-link,
   .gallery-pill,
+  .gallery-dot,
   .demo-slide,
   .gallery-arrow {
     transition: none;

@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="18~48개월 아이가 4컷 그림책을 보고 따라 하며 스스로 해내는 생활습관 앱." />
   <meta name="twitter:image" content="https://jadoo.nsnm.xyz/assets/og-main.jpg?v=2" />
 
-  <link rel="stylesheet" href="./landing.css?v=9" />
+  <link rel="stylesheet" href="./landing.css?v=10" />
 
   <script type="application/ld+json">
     {
@@ -286,6 +286,14 @@
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
+      </div>
+
+      <div class="gallery-dots" role="tablist" aria-label="데모 슬라이드 인디케이터">
+        <button type="button" class="gallery-dot active" data-dot="0" aria-label="1번 4컷 그림책 보기" aria-selected="true"></button>
+        <button type="button" class="gallery-dot" data-dot="1" aria-label="2번 캐릭터 옷장 보기" aria-selected="false"></button>
+        <button type="button" class="gallery-dot" data-dot="2" aria-label="3번 4컷 벽그림 보기" aria-selected="false"></button>
+        <button type="button" class="gallery-dot" data-dot="3" aria-label="4번 스스로 졸업장 보기" aria-selected="false"></button>
+        <button type="button" class="gallery-dot" data-dot="4" aria-label="5번 오늘 육아 토스 보기" aria-selected="false"></button>
       </div>
     </section>
 
@@ -603,6 +611,7 @@
       var slides = Array.prototype.slice.call(track.querySelectorAll(".demo-slide"));
       var videos = slides.map(function (s) { return s.querySelector("video"); });
       var pills = Array.prototype.slice.call(document.querySelectorAll(".gallery-pill"));
+      var dots = Array.prototype.slice.call(document.querySelectorAll(".gallery-dot"));
       var prevBtn = document.getElementById("galleryPrev");
       var nextBtn = document.getElementById("galleryNext");
       var toggleBtn = document.getElementById("heroVideoToggle");
@@ -613,6 +622,8 @@
       var activeIndex = 0;
       var userPaused = prefersReduced;
       var scrollTimer = null;
+      var rafPending = false;
+      var didDrag = false;
 
       function syncControls() {
         if (counterEl) {
@@ -657,21 +668,30 @@
           pill.setAttribute("aria-selected", isAct ? "true" : "false");
         });
 
+        dots.forEach(function (dot, i) {
+          var isAct = i === idx;
+          dot.classList.toggle("active", isAct);
+          dot.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+
         syncControls();
+      }
+
+      function getSlideTargetLeft(idx) {
+        var slide = slides[idx];
+        return Math.max(0, slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2);
       }
 
       function scrollToSlide(idx) {
         if (idx < 0 || idx >= slides.length) return;
-        var slide = slides[idx];
-        var targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
         track.scrollTo({
-          left: Math.max(0, targetLeft),
+          left: getSlideTargetLeft(idx),
           behavior: prefersReduced ? "auto" : "smooth"
         });
         setActiveSlide(idx, true);
       }
 
-      function detectClosestSlide() {
+      function getClosestIndex() {
         var trackCenter = track.scrollLeft + track.clientWidth / 2;
         var bestIdx = activeIndex;
         var bestDist = Infinity;
@@ -683,15 +703,82 @@
             bestIdx = i;
           }
         });
+        return bestIdx;
+      }
+
+      function detectClosestSlide(restartVideo) {
+        var bestIdx = getClosestIndex();
         if (bestIdx !== activeIndex) {
-          setActiveSlide(bestIdx, true);
+          setActiveSlide(bestIdx, restartVideo);
         }
       }
 
       track.addEventListener("scroll", function () {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(function () {
+            rafPending = false;
+            detectClosestSlide(false);
+          });
+        }
         if (scrollTimer) clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(detectClosestSlide, 70);
+        scrollTimer = setTimeout(function () {
+          detectClosestSlide(true);
+        }, 120);
       }, { passive: true });
+
+      if ("onscrollend" in window) {
+        track.addEventListener("scrollend", function () {
+          detectClosestSlide(true);
+        });
+      }
+
+      // Desktop mouse drag with snappy 1-card paging
+      var isPointerDown = false;
+      var dragStartX = 0;
+      var dragStartScroll = 0;
+      var dragStartIndex = 0;
+
+      track.addEventListener("mousedown", function (e) {
+        if (e.button !== 0) return;
+        isPointerDown = true;
+        didDrag = false;
+        dragStartX = e.clientX;
+        dragStartScroll = track.scrollLeft;
+        dragStartIndex = activeIndex;
+        track.classList.add("is-dragging");
+      });
+
+      window.addEventListener("mousemove", function (e) {
+        if (!isPointerDown) return;
+        var dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) didDrag = true;
+        track.scrollLeft = dragStartScroll - dx;
+      });
+
+      window.addEventListener("mouseup", function (e) {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        track.classList.remove("is-dragging");
+        var dx = e.clientX - dragStartX;
+        if (Math.abs(dx) >= 42) {
+          var nextIdx = dx < 0 ? dragStartIndex + 1 : dragStartIndex - 1;
+          scrollToSlide(Math.max(0, Math.min(slides.length - 1, nextIdx)));
+        } else if (didDrag) {
+          scrollToSlide(dragStartIndex);
+        }
+      });
+
+      // Keyboard arrow support when gallery is focused
+      track.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          scrollToSlide(Math.min(slides.length - 1, activeIndex + 1));
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          scrollToSlide(Math.max(0, activeIndex - 1));
+        }
+      });
 
       pills.forEach(function (pill, idx) {
         pill.addEventListener("click", function () {
@@ -699,8 +786,18 @@
         });
       });
 
+      dots.forEach(function (dot, idx) {
+        dot.addEventListener("click", function () {
+          scrollToSlide(idx);
+        });
+      });
+
       slides.forEach(function (slide, idx) {
         slide.addEventListener("click", function () {
+          if (didDrag) {
+            didDrag = false;
+            return;
+          }
           if (idx !== activeIndex) {
             scrollToSlide(idx);
           }
