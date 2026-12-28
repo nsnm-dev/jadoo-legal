@@ -206,6 +206,7 @@ body {
   border-radius: var(--radius-card);
   padding: 28px 24px;
   box-shadow: none;
+  overflow-wrap: anywhere;
 }
 
 .doc-card a[href^="mailto:"],
@@ -243,9 +244,19 @@ p {
 }
 
 .meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
   font-size: 13.5px;
   color: var(--ink-500);
   margin-bottom: 16px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.meta-chunk {
+  white-space: nowrap;
 }
 
 .version-bar {
@@ -301,6 +312,8 @@ p {
   border-radius: var(--radius-lg);
   padding: 16px;
   margin-bottom: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .summary-box strong {
@@ -308,12 +321,16 @@ p {
   font-size: 13.5px;
   color: var(--coral-text);
   margin-bottom: 4px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .summary-box p {
   margin: 0;
   font-size: 13.5px;
   color: var(--ink-700);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .doc-body {
@@ -321,6 +338,8 @@ p {
   font-size: 15px;
   line-height: 1.8;
   color: var(--ink-700);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .step-list {
