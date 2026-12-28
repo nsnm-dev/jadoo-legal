@@ -23,29 +23,55 @@
     return `${y}년 ${m}월 ${day}일`;
   }
 
-  function renderDoc(doc) {
+  function renderDoc(doc, announce) {
     const titleEl = document.getElementById("doc-title");
     const metaEl = document.getElementById("doc-meta");
     const summaryWrap = document.getElementById("doc-summary-wrap");
     const summaryTitle = document.getElementById("doc-summary-title");
     const summaryBody = document.getElementById("doc-summary-body");
     const bodyEl = document.getElementById("doc-body");
+    const statusEl = document.getElementById("version-status");
+
+    const statusLabel = STATUS_KO[doc.status] || doc.status;
 
     if (titleEl) titleEl.textContent = doc.title_ko;
     if (metaEl) {
-      metaEl.textContent = `버전 v${doc.version} (${STATUS_KO[doc.status] || doc.status}) · 공고일 ${formatKoDate(doc.announced_at)} · 시행일 ${formatKoDate(doc.effective_at)}`;
+      metaEl.textContent = `버전 v${doc.version} (${statusLabel}) · 공고일 ${formatKoDate(doc.announced_at)} · 시행일 ${formatKoDate(doc.effective_at)}`;
     }
     if (summaryWrap && summaryTitle && summaryBody) {
       if (doc.summary_of_changes_ko && doc.summary_of_changes_ko.trim()) {
-        summaryWrap.style.display = "block";
+        summaryWrap.hidden = false;
         summaryTitle.textContent = `v${doc.version} 주요 개정 안내`;
         summaryBody.textContent = doc.summary_of_changes_ko;
       } else {
-        summaryWrap.style.display = "none";
+        summaryWrap.hidden = true;
       }
     }
     if (bodyEl) {
       bodyEl.textContent = doc.body_md;
+    }
+    if (announce && statusEl) {
+      statusEl.textContent = `${doc.title_ko} v${doc.version} (${statusLabel}) 내용으로 바꿨어요.`;
+    }
+  }
+
+  function applyOfflineFallback(selectEl, offlineNoteEl, syncNoteEl) {
+    const msg =
+      "네트워크 연결이 불안정하거나 이력을 불러오지 못해 현재 시행 중인 버전만 볼 수 있어요.";
+    if (selectEl) {
+      const selectedOpt =
+        selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
+      Array.from(selectEl.options).forEach((opt) => {
+        if (opt !== selectedOpt) opt.disabled = true;
+      });
+      selectEl.disabled = true;
+    }
+    if (offlineNoteEl) {
+      offlineNoteEl.textContent = msg;
+      offlineNoteEl.hidden = false;
+    }
+    if (syncNoteEl) {
+      syncNoteEl.textContent = "현재 시행 중인 버전만 표시 중이에요";
     }
   }
 
@@ -54,6 +80,7 @@
     if (!docType) return;
 
     const selectEl = document.getElementById("version-select");
+    const offlineNoteEl = document.getElementById("version-offline-note");
     const syncNoteEl = document.getElementById("sync-note");
 
     try {
@@ -66,7 +93,10 @@
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const docs = await res.json();
-      if (!Array.isArray(docs) || docs.length === 0) return;
+      if (!Array.isArray(docs) || docs.length === 0) {
+        applyOfflineFallback(selectEl, offlineNoteEl, syncNoteEl);
+        return;
+      }
 
       const params = new URLSearchParams(window.location.search);
       const requestedVer = params.get("v");
@@ -76,6 +106,7 @@
         docs[0];
 
       if (selectEl) {
+        selectEl.disabled = false;
         selectEl.innerHTML = "";
         docs.forEach((d) => {
           const opt = document.createElement("option");
@@ -87,7 +118,7 @@
         selectEl.addEventListener("change", (ev) => {
           const chosen = docs.find((d) => d.version === ev.target.value);
           if (chosen) {
-            renderDoc(chosen);
+            renderDoc(chosen, true);
             const nextUrl = new URL(window.location.href);
             nextUrl.searchParams.set("v", chosen.version);
             window.history.replaceState({}, "", nextUrl.toString());
@@ -95,15 +126,17 @@
         });
       }
 
-      renderDoc(defaultDoc);
+      if (offlineNoteEl) {
+        offlineNoteEl.textContent = "";
+        offlineNoteEl.hidden = true;
+      }
+
+      renderDoc(defaultDoc, false);
       if (syncNoteEl) {
-        syncNoteEl.textContent = `최신 버전을 보고 있어요`;
+        syncNoteEl.textContent = "최신 버전을 보고 있어요";
       }
     } catch {
-      // Static embedded fallback remains visible cleanly
-      if (syncNoteEl) {
-        syncNoteEl.textContent = "지금 보고 있는 버전이에요";
-      }
+      applyOfflineFallback(selectEl, offlineNoteEl, syncNoteEl);
     }
   }
 

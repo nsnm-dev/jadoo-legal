@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="18~48개월 아이가 4컷 그림책을 보고 따라 하며 스스로 해내는 생활습관 앱." />
   <meta name="twitter:image" content="https://jadoo.nsnm.xyz/assets/og-main.jpg?v=2" />
 
-  <link rel="stylesheet" href="./landing.css?v=14" />
+  <link rel="stylesheet" href="./landing.css?v=16" />
 
   <script type="application/ld+json">
     {
@@ -52,6 +52,8 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-link" href="./index.html" aria-label="아이자두 홈">
@@ -86,12 +88,11 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- 1. Hero: One-Sentence Headline + Official Google Play Badge + 5-Flow Scroll Gallery -->
     <section class="hero" id="hero">
       <div class="hero-top">
         <div class="hero-copy">
-          <p class="hero-kicker">18~48개월 생활습관 4컷 그림책</p>
           <h1 class="hero-title">
             잔소리 대신, <span class="hero-accent">그림책 친구</span>와 혼자 척척!
           </h1>
@@ -116,27 +117,27 @@
         </div>
       </div>
 
-      <!-- Gallery Filter / Quick-Jump Pills -->
+      <!-- Gallery Quick-Jump Pills & Playback Controls -->
       <div class="gallery-toolbar">
-        <div class="gallery-pills" id="galleryPills" role="tablist" aria-label="실제 앱 화면 데모 선택">
-          <button type="button" class="gallery-pill active" role="tab" aria-selected="true" data-slide="0">
-            <span class="pill-num">1</span>
+        <div class="gallery-pills" id="galleryPills" role="group" aria-label="실제 앱 화면 데모 선택">
+          <button type="button" class="gallery-pill active" aria-current="true" data-slide="0">
+            <span class="pill-num" aria-hidden="true">1</span>
             <span>4컷 그림책</span>
           </button>
-          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="1">
-            <span class="pill-num">2</span>
+          <button type="button" class="gallery-pill" data-slide="1">
+            <span class="pill-num" aria-hidden="true">2</span>
             <span>캐릭터 옷장</span>
           </button>
-          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="2">
-            <span class="pill-num">3</span>
+          <button type="button" class="gallery-pill" data-slide="2">
+            <span class="pill-num" aria-hidden="true">3</span>
             <span>4컷 벽그림</span>
           </button>
-          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="3">
-            <span class="pill-num">4</span>
+          <button type="button" class="gallery-pill" data-slide="3">
+            <span class="pill-num" aria-hidden="true">4</span>
             <span>스스로 졸업장</span>
           </button>
-          <button type="button" class="gallery-pill" role="tab" aria-selected="false" data-slide="4">
-            <span class="pill-num">5</span>
+          <button type="button" class="gallery-pill" data-slide="4">
+            <span class="pill-num" aria-hidden="true">5</span>
             <span>가족에게 부탁하기</span>
           </button>
         </div>
@@ -147,8 +148,7 @@
             type="button"
             id="heroVideoToggle"
             class="video-control-btn"
-            aria-label="현재 데모 영상 일시정지"
-            aria-pressed="false"
+            aria-label="일시정지"
           >
             일시정지
           </button>
@@ -176,7 +176,6 @@
                   class="phone-video"
                   src="./assets/hero-demo.mp4?v=2"
                   poster="./assets/hero-demo-poster.jpg?v=2"
-                  autoplay
                   muted
                   loop
                   playsinline
@@ -287,20 +286,11 @@
           </svg>
         </button>
       </div>
-
-      <div class="gallery-dots" role="tablist" aria-label="데모 슬라이드 인디케이터">
-        <button type="button" class="gallery-dot active" data-dot="0" aria-label="1번 4컷 그림책 보기" aria-selected="true"></button>
-        <button type="button" class="gallery-dot" data-dot="1" aria-label="2번 캐릭터 옷장 보기" aria-selected="false"></button>
-        <button type="button" class="gallery-dot" data-dot="2" aria-label="3번 4컷 벽그림 보기" aria-selected="false"></button>
-        <button type="button" class="gallery-dot" data-dot="3" aria-label="4번 스스로 졸업장 보기" aria-selected="false"></button>
-        <button type="button" class="gallery-dot" data-dot="4" aria-label="5번 가족에게 부탁하기 보기" aria-selected="false"></button>
-      </div>
     </section>
 
     <!-- 2. 세 단계로 시작하기 -->
     <section class="section" id="steps">
       <div class="section-header">
-        <p class="section-kicker">시작하기</p>
         <h2 class="section-title">설치하고 바로 첫 그림책을 열어요</h2>
       </div>
 
@@ -367,7 +357,6 @@
     <!-- 3. 기능 카드 -->
     <section class="section" id="features">
       <div class="section-header">
-        <p class="section-kicker">핵심 기능</p>
         <h2 class="section-title">매일의 육아 루틴이 가벼워져요</h2>
       </div>
 
@@ -408,7 +397,7 @@
           <div class="feature-media feature-media--ui feature-media--sage">
             <img
               src="./assets/card-feat-handoff.jpg"
-              alt="한마디 메모와 함께 배우자에게 루틴을 부탁하는 화면"
+              alt="한마디 메모와 함께 가족에게 루틴을 부탁하는 화면"
               width="488"
               height="406"
               loading="lazy"
@@ -441,101 +430,90 @@
     <!-- 4. 캐릭터 소개 -->
     <section class="section" id="characters">
       <div class="section-header">
-        <p class="section-kicker">캐릭터 친구들</p>
         <h2 class="section-title">우리 아이가 고른 친구가 주인공이 돼요</h2>
         <p class="section-desc">캐릭터를 바꾸면 그림책 주인공도 함께 바뀌어요.</p>
       </div>
 
       <div class="characters-grid">
         <article class="char-card">
-          <div class="char-portrait" style="background: #FFF1EC;">
+          <div class="char-portrait char-portrait--coral">
             <img src="./assets/char_girl_default.jpg" alt="아이자두 캐릭터 보리" width="480" height="480" loading="lazy" />
           </div>
           <div class="char-body">
             <div class="char-name-row">
               <h3 class="char-name">보리</h3>
-              <span class="char-tag" style="background: #FFF1EC; color: #B8351B;">다정한 언니 · 무료로 시작</span>
+              <span class="char-tag char-tag--coral">다정한 언니 · 무료로 시작</span>
             </div>
             <p class="char-desc">차근차근 다정하게 이끌어줘요.</p>
           </div>
         </article>
 
         <article class="char-card">
-          <div class="char-portrait" style="background: #EDF6F0;">
+          <div class="char-portrait char-portrait--sage">
             <img src="./assets/char_boy_default.jpg" alt="아이자두 캐릭터 하루" width="480" height="480" loading="lazy" />
           </div>
           <div class="char-body">
             <div class="char-name-row">
               <h3 class="char-name">하루</h3>
-              <span class="char-tag" style="background: #EDF6F0; color: #265236;">씩씩한 형아 · 무료로 시작</span>
+              <span class="char-tag char-tag--sage">씩씩한 형아 · 무료로 시작</span>
             </div>
             <p class="char-desc">‘내가 해볼래!’ 씩씩하게 앞장서요.</p>
           </div>
         </article>
 
         <article class="char-card">
-          <div class="char-portrait" style="background: #FFF6E8;">
+          <div class="char-portrait char-portrait--ochre">
             <img src="./assets/char_char_bear_mongi.jpg" alt="아이자두 캐릭터 몽이" width="480" height="480" loading="lazy" />
           </div>
           <div class="char-body">
             <div class="char-name-row">
               <h3 class="char-name">몽이</h3>
-              <span class="char-tag" style="background: #FFF6E8; color: #92400E;">포근한 곰돌이</span>
+              <span class="char-tag char-tag--ochre">포근한 곰돌이</span>
             </div>
             <p class="char-desc">노란 멜빵바지 아기곰과 포근하게 마쳐요.</p>
           </div>
         </article>
 
         <article class="char-card">
-          <div class="char-portrait" style="background: #FDF0F5;">
+          <div class="char-portrait char-portrait--berry">
             <img src="./assets/char_char_bunny_kongi.jpg" alt="아이자두 캐릭터 콩이" width="480" height="480" loading="lazy" />
           </div>
           <div class="char-body">
             <div class="char-name-row">
               <h3 class="char-name">콩이</h3>
-              <span class="char-tag" style="background: #FDF0F5; color: #7E3152;">통통 토끼</span>
+              <span class="char-tag char-tag--berry">통통 토끼</span>
             </div>
             <p class="char-desc">분홍 귀를 쫑긋거리며 신나게 칭찬해요.</p>
           </div>
         </article>
 
         <article class="char-card char-card--upcoming">
-          <div class="char-portrait char-portrait--upcoming" style="background: #EEF7FC;">
+          <div class="char-portrait char-portrait--upcoming char-portrait--slate">
             <img src="./assets/char_char_puppy_dubu.jpg" alt="준비 중인 아이자두 새 캐릭터 두부" width="480" height="480" loading="lazy" />
             <div class="char-upcoming-overlay" aria-hidden="true">
-              <span class="char-coming-badge">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-                </svg>
-                곧 만나요
-              </span>
+              <span class="char-coming-badge">곧 만나요</span>
             </div>
           </div>
           <div class="char-body">
             <div class="char-name-row">
               <h3 class="char-name">두부</h3>
-              <span class="char-tag char-tag--upcoming" style="background: #EBF6FC; color: #0369A1;">애교 강아지</span>
+              <span class="char-tag char-tag--slate">애교 강아지</span>
             </div>
             <p class="char-desc">반갑게 응원해 줄 아기강아지 친구가 준비 중이에요.</p>
           </div>
         </article>
 
         <article class="char-card char-card--upcoming">
-          <div class="char-portrait char-portrait--upcoming" style="background: #ECF8F0;">
+          <div class="char-portrait char-portrait--upcoming char-portrait--sage">
             <img src="./assets/char_char_dino_dino.jpg" alt="준비 중인 아이자두 새 캐릭터 디노" width="480" height="480" loading="lazy" />
             <div class="char-upcoming-overlay" aria-hidden="true">
-              <span class="char-coming-badge">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-                </svg>
-                곧 만나요
-              </span>
+              <span class="char-coming-badge">곧 만나요</span>
             </div>
           </div>
           <div class="char-body">
             <div class="char-name-row">
               <h3 class="char-name">디노</h3>
-              <span class="char-tag char-tag--upcoming" style="background: #ECF8F0; color: #15803D;">용감한 공룡</span>
+              <span class="char-tag char-tag--sage">용감한 공룡</span>
             </div>
             <p class="char-desc">씩씩하게 용기를 줄 아기공룡 친구가 준비 중이에요.</p>
           </div>
@@ -543,11 +521,10 @@
       </div>
     </section>
 
-    <!-- 5. 왜 그림책인가 (Compressed Single Evidence Section) -->
+    <!-- 5. 왜 그림책인가 -->
     <section class="section" id="why">
       <div class="why-band">
         <div class="why-header">
-          <p class="section-kicker section-kicker--sage">왜 그림책인가요</p>
           <h2 class="section-title">빠른 영상 대신, 느린 4컷 그림책</h2>
           <p class="section-desc">아이가 스스로 해내고 싶어지는 원리로 만들었어요.</p>
         </div>
@@ -564,7 +541,6 @@
               />
             </div>
             <div class="why-body">
-              <span class="why-cite">닮은 친구 따라 하기</span>
               <h3>닮은 친구가 하면 먼저 따라 해요</h3>
               <p>어른의 지시보다 친구가 해내는 모습이 마음을 움직여요.</p>
             </div>
@@ -581,7 +557,6 @@
               />
             </div>
             <div class="why-body">
-              <span class="why-cite">한 단계씩 천천히</span>
               <h3>자극은 덜고 행동 기억은 또렷하게</h3>
               <p>천천히 넘기는 정지 그림 4장면이 거부감을 줄여요.</p>
             </div>
@@ -598,7 +573,6 @@
               />
             </div>
             <div class="why-body">
-              <span class="why-cite">스스로 해낸 뿌듯함</span>
               <h3>‘내가 해냈다’는 뿌듯함이 남아요</h3>
               <p>벽그림과 루틴이 쌓여 앱 없이도 혼자 해내게 돼요.</p>
             </div>
@@ -610,7 +584,6 @@
     <!-- 6. FAQ -->
     <section class="section" id="faq">
       <div class="section-header">
-        <p class="section-kicker">자주 묻는 질문</p>
         <h2 class="section-title">시작 전 궁금한 점을 모아뒀어요</h2>
       </div>
 
@@ -640,6 +613,13 @@
           <summary class="faq-q">몇 개월 아이부터 쓰기 좋나요?</summary>
           <p class="faq-a">
             18~48개월 아이에게 맞춰 만들었어요. ‘같이 했어요’로 가볍게 시작해 ‘혼자 해냈어요!’까지 아이 속도에 맞춰 이어가요.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">아이폰(iOS)에서도 쓸 수 있나요?</summary>
+          <p class="faq-a">
+            지금은 안드로이드(Google Play)에서 먼저 만나보실 수 있어요. 아이폰(iOS) 버전도 꼼꼼히 준비하고 있어요.
           </p>
         </details>
       </div>
@@ -692,13 +672,13 @@
           </span>
           아이자두
         </a>
-        <p>© 2026 내쓸내만 (아이자두). 문의: developer.nsnm@gmail.com</p>
+        <p>© 2026 내쓸내만 (아이자두). 문의: <a href="mailto:developer.nsnm@gmail.com">developer.nsnm@gmail.com</a></p>
       </div>
 
-      <nav class="footer-links" aria-label="정책 및 지원 링크">
-        <a href="./terms.html">이용약관</a>
-        <a href="./privacy.html">개인정보 처리방침</a>
+      <nav class="footer-links" aria-label="정책 및 고객지원">
         <a href="./support.html">고객지원 · 계정 삭제</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./terms.html">이용약관</a>
         <a href="./licenses.html">오픈소스 라이선스</a>
       </nav>
     </div>
@@ -713,7 +693,6 @@
       var videos = slides.map(function (s) { return s.querySelector("video"); });
       var pillsContainer = document.getElementById("galleryPills") || document.querySelector(".gallery-pills");
       var pills = Array.prototype.slice.call(document.querySelectorAll(".gallery-pill"));
-      var dots = Array.prototype.slice.call(document.querySelectorAll(".gallery-dot"));
       var prevBtn = document.getElementById("galleryPrev");
       var nextBtn = document.getElementById("galleryNext");
       var toggleBtn = document.getElementById("heroVideoToggle");
@@ -759,9 +738,9 @@
         if (prevBtn) prevBtn.disabled = activeIndex <= 0;
         if (nextBtn) nextBtn.disabled = activeIndex >= slides.length - 1;
         if (toggleBtn) {
-          toggleBtn.textContent = userPaused ? "재생" : "일시정지";
-          toggleBtn.setAttribute("aria-label", userPaused ? "현재 데모 영상 재생" : "현재 데모 영상 일시정지");
-          toggleBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+          var toggleLabel = userPaused ? "계속 보기" : "일시정지";
+          toggleBtn.textContent = toggleLabel;
+          toggleBtn.setAttribute("aria-label", toggleLabel);
         }
       }
 
@@ -780,7 +759,12 @@
               try { v.currentTime = 0; } catch (e) {}
             }
             if (!userPaused) {
-              v.play().catch(function () {});
+              v.play().catch(function (err) {
+                if (err && err.name === "NotAllowedError") {
+                  userPaused = true;
+                  syncControls();
+                }
+              });
             } else {
               v.pause();
             }
@@ -792,13 +776,11 @@
         pills.forEach(function (pill, i) {
           var isAct = i === idx;
           pill.classList.toggle("active", isAct);
-          pill.setAttribute("aria-selected", isAct ? "true" : "false");
-        });
-
-        dots.forEach(function (dot, i) {
-          var isAct = i === idx;
-          dot.classList.toggle("active", isAct);
-          dot.setAttribute("aria-selected", isAct ? "true" : "false");
+          if (isAct) {
+            pill.setAttribute("aria-current", "true");
+          } else {
+            pill.removeAttribute("aria-current");
+          }
         });
 
         if (shouldScrollPill || changed) {
@@ -883,7 +865,6 @@
         scrollPillIntoView(activeIndex, true);
       });
 
-      // Desktop mouse drag with snappy 1-card paging
       var isPointerDown = false;
       var dragStartX = 0;
       var dragStartScroll = 0;
@@ -920,7 +901,6 @@
         }
       });
 
-      // Keyboard arrow support when gallery is focused
       track.addEventListener("keydown", function (e) {
         if (e.key === "ArrowRight") {
           e.preventDefault();
@@ -933,12 +913,6 @@
 
       pills.forEach(function (pill, idx) {
         pill.addEventListener("click", function () {
-          scrollToSlide(idx);
-        });
-      });
-
-      dots.forEach(function (dot, idx) {
-        dot.addEventListener("click", function () {
           scrollToSlide(idx);
         });
       });
@@ -975,7 +949,12 @@
             if (userPaused) {
               v.pause();
             } else {
-              v.play().catch(function () {});
+              v.play().catch(function (err) {
+                if (err && err.name === "NotAllowedError") {
+                  userPaused = true;
+                  syncControls();
+                }
+              });
             }
           }
           syncControls();

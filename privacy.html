@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>아이자두 개인정보 처리방침</title>
-  <meta name="description" content="아동 최소 수집·얼굴 사진 비수집 원칙과 즉시 영구 탈퇴를 준수하는 아이자두 개인정보 처리방침이에요." />
+  <title>아이자두 개인정보처리방침</title>
+  <meta name="description" content="아동 최소 수집·얼굴 사진 비수집 원칙과 즉시 영구 탈퇴를 준수하는 아이자두 개인정보처리방침이에요." />
   <meta name="theme-color" content="#FAF8F5" />
   <link rel="canonical" href="https://jadoo.nsnm.xyz/privacy.html" />
   <link rel="icon" type="image/png" href="./assets/icon-180.png" />
@@ -13,40 +13,50 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="아이자두" />
   <meta property="og:url" content="https://jadoo.nsnm.xyz/privacy.html" />
-  <meta property="og:title" content="아이자두 개인정보 처리방침" />
+  <meta property="og:title" content="아이자두 개인정보처리방침" />
   <meta property="og:description" content="아이 얼굴 사진 비수집 원칙, 국외 이전 고지 및 즉시 영구 파기 정책을 투명하게 안내해요." />
   <meta property="og:image" content="https://jadoo.nsnm.xyz/assets/og-main.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="아이자두 개인정보 처리방침" />
-  <meta name="twitter:description" content="아이 얼굴 사진 비수집·최소 수집 원칙을 지키는 아이자두 개인정보 처리방침이에요." />
+  <meta name="twitter:title" content="아이자두 개인정보처리방침" />
+  <meta name="twitter:description" content="아이 얼굴 사진 비수집·최소 수집 원칙을 지키는 아이자두 개인정보처리방침이에요." />
   <meta name="twitter:image" content="https://jadoo.nsnm.xyz/assets/og-main.jpg?v=2" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body data-legal-doc-type="privacy">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./index.html"><span class="brand-dot"></span>아이자두</a>
-      <nav class="nav">
+      <a class="brand" href="./index.html" aria-label="아이자두 홈">
+        <span class="brand-mark">
+          <img src="./assets/icon-180.png" alt="" width="28" height="28" />
+        </span>
+        아이자두
+      </a>
+      <nav class="nav" aria-label="정책 및 고객지원">
+        <a href="./support.html">고객지원 · 계정 삭제</a>
+        <a class="active" aria-current="page" href="./privacy.html">개인정보처리방침</a>
         <a href="./terms.html">이용약관</a>
-        <a class="active" href="./privacy.html">개인정보 처리방침</a>
-        <a href="./support.html">고객지원 · 계정삭제</a>
+        <a href="./licenses.html">오픈소스 라이선스</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main" class="container">
     <article class="doc-card">
       <h1 id="doc-title">아이자두 개인정보 처리방침</h1>
       <div id="doc-meta" class="meta-line">버전 v1.0.0 (현행) · 공고일 2026년 11월 25일 · 시행일 2026년 11월 25일</div>
 
       <div class="version-bar">
         <label for="version-select">버전 이력 선택 (개인정보보호법 제30조 이력 공개)</label>
-        <select id="version-select" aria-label="개인정보 처리방침 버전 선택">
+        <select id="version-select" aria-label="개인정보처리방침 버전 선택" aria-describedby="version-offline-note">
           <option value="1.0.0" selected>v1.0.0 (현행) · 2026년 11월 25일</option>
         </select>
       </div>
+      <p id="version-offline-note" class="version-offline-note" hidden></p>
+      <div id="version-status" class="sr-only" role="status" aria-live="polite"></div>
 
       <div id="doc-summary-wrap" class="summary-box">
         <strong id="doc-summary-title">v1.0.0 주요 개정 안내</strong>
@@ -85,8 +95,15 @@
   </main>
 
   <footer class="footer">
-    <span id="sync-note">버전 동기화 확인 중...</span> · © 2026 내쓸내만 (아이자두)
+    <nav class="footer-nav" aria-label="하단 정책 및 고객지원">
+      <a href="./index.html">홈</a>
+      <a href="./support.html">고객지원 · 계정 삭제</a>
+      <a href="./privacy.html" aria-current="page">개인정보처리방침</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./licenses.html">오픈소스 라이선스</a>
+    </nav>
+    <p class="footer-copy"><span id="sync-note">최신 안내를 확인하고 있어요...</span> · © 2026 내쓸내만 (아이자두) · 문의: <a href="mailto:developer.nsnm@gmail.com">developer.nsnm@gmail.com</a></p>
   </footer>
-  <script src="./legal-app.js"></script>
+  <script src="./legal-app.js?v=3"></script>
 </body>
 </html>

@@ -22,33 +22,39 @@
   <meta name="twitter:title" content="아이자두 고객지원 · 계정 삭제 안내" />
   <meta name="twitter:description" content="아이자두 고객 문의 채널과 계정·데이터 삭제 안내 페이지예요." />
   <meta name="twitter:image" content="https://jadoo.nsnm.xyz/assets/og-main.jpg?v=2" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./index.html"><span class="brand-dot"></span>아이자두</a>
-      <nav class="nav">
+      <a class="brand" href="./index.html" aria-label="아이자두 홈">
+        <span class="brand-mark">
+          <img src="./assets/icon-180.png" alt="" width="28" height="28" />
+        </span>
+        아이자두
+      </a>
+      <nav class="nav" aria-label="정책 및 고객지원">
+        <a class="active" aria-current="page" href="./support.html">고객지원 · 계정 삭제</a>
+        <a href="./privacy.html">개인정보처리방침</a>
         <a href="./terms.html">이용약관</a>
-        <a href="./privacy.html">개인정보 처리방침</a>
-        <a class="active" href="./support.html">고객지원 · 계정 삭제</a>
         <a href="./licenses.html">오픈소스 라이선스</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main" class="container">
     <article class="doc-card">
-      <span class="badge">Google Play 공식 지원 페이지</span>
       <h1>고객지원 및 계정·데이터 삭제 안내</h1>
       <p>
-        아이자두 이용 중 문의사항, 결제·자두 잔액 안내, 또는 계정 및 아이 기록 삭제 요청은 아래 방법으로 바로 처리할 수 있어요.
+        아이자두 이용 중 문의사항, 결제·남은 자두 안내, 또는 계정 및 아이 기록 삭제 요청은 아래 방법으로 바로 처리할 수 있어요.
       </p>
 
       <section class="inquiry-box" aria-labelledby="inquiry-heading">
-        <h2 id="inquiry-heading" style="margin-top: 0;">1:1 문의 메일 보내기</h2>
-        <p class="inquiry-helper">
-          아래 내용을 적고 버튼을 누르면 메일 앱이 열리며, 앱에서 전달된 버전과 OTA 정보가 자동으로 함께 첨부돼요.
+        <h2 id="inquiry-heading" class="inquiry-heading">1:1 문의 메일 보내기</h2>
+        <p id="inquiry-helper" class="inquiry-helper">
+          아래 내용을 적고 버튼을 누르면 메일 앱이 바로 열려요. 메일 앱이 열리지 않으면 내용을 복사해 보내실 수 있어요.
         </p>
 
         <div id="app-meta-banner" class="meta-chip-box" hidden>
@@ -60,7 +66,7 @@
         <select id="inquiry-topic" class="inquiry-select">
           <option value="일반 문의 · 의견">일반 문의 · 의견</option>
           <option value="화면 · 오류 제보">화면 · 오류 제보</option>
-          <option value="결제 · 자두 잔액">결제 · 자두 잔액</option>
+          <option value="결제 · 남은 자두">결제 · 남은 자두</option>
           <option value="계정 · 데이터 삭제">계정 · 데이터 삭제</option>
         </select>
 
@@ -77,7 +83,7 @@
             메일 앱으로 문의 보내기
           </a>
           <button id="inquiry-copy-btn" type="button" class="inquiry-btn-secondary">
-            문의 내용·버전 복사
+            문의 내용 복사
           </button>
         </div>
         <p id="inquiry-copy-status" class="inquiry-status" role="status" aria-live="polite"></p>
@@ -86,7 +92,7 @@
       <h2>1. 앱 내에서 즉시 회원 탈퇴 및 기록 완전 삭제 (권장)</h2>
       <p>탈퇴하면 기다릴 필요 없이 계정과 아이 성장 기록을 바로 완전히 지워요.</p>
       <ol class="step-list">
-        <li>아이자두 앱을 열고 하단 메뉴 맨 오른쪽 탭을 눌러요.</li>
+        <li>아이자두 앱을 열고 하단 메뉴 '더보기' 탭을 눌러요.</li>
         <li>화면 맨 아래의 <strong>회원 탈퇴</strong>를 눌러요.</li>
         <li>확인 창에서 탈퇴를 마치면 모든 가족·아이·루틴 기록이 즉시 완전히 지워져요.</li>
       </ol>
@@ -94,20 +100,27 @@
       <h2>2. 앱을 삭제했거나 로그인이 어려운 경우 (이메일 삭제 요청)</h2>
       <p>
         가입 시 사용한 소셜 계정(카카오/Google) 이메일과 함께
-        <strong>developer.nsnm@gmail.com</strong>으로 계정 삭제를 요청하시면 본인 확인 후 영업일 기준 3일 이내에 영구 삭제하고 회신해 드려요.
+        <a href="mailto:developer.nsnm@gmail.com">developer.nsnm@gmail.com</a>으로 계정 삭제를 요청하시면 본인 확인 후 영업일 기준 3일 이내에 영구 삭제하고 회신해 드려요.
       </p>
 
       <h2>3. 자두·계정 동기화 및 일반 고객 문의</h2>
       <ul class="step-list">
         <li><strong>운영자:</strong> 내쓸내만</li>
         <li><strong>자두·옷장 자동 동기화:</strong> 채운 자두와 열어 둔 그림책·캐릭터 옷장은 가족 계정에 자동 저장돼요. 기기를 바꾸거나 앱을 다시 설치해도 같은 소셜 계정(카카오/Google)으로 로그인하면 그대로 이어져요.</li>
-        <li><strong>고객지원 및 결제·개인정보 문의:</strong> developer.nsnm@gmail.com</li>
+        <li><strong>고객지원 및 결제·개인정보 문의:</strong> <a href="mailto:developer.nsnm@gmail.com">developer.nsnm@gmail.com</a></li>
       </ul>
     </article>
   </main>
 
   <footer class="footer">
-    © 2026 내쓸내만 (아이자두). 모든 아이 기록은 보호자(법정대리인)의 관리 아래 안전하게 보호돼요.
+    <nav class="footer-nav" aria-label="하단 정책 및 고객지원">
+      <a href="./index.html">홈</a>
+      <a href="./support.html" aria-current="page">고객지원 · 계정 삭제</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="./terms.html">이용약관</a>
+      <a href="./licenses.html">오픈소스 라이선스</a>
+    </nav>
+    <p class="footer-copy">© 2026 내쓸내만 (아이자두). 모든 아이 기록은 보호자(법정대리인)의 관리 아래 안전하게 보호돼요.</p>
   </footer>
 
   <script>
@@ -126,6 +139,7 @@
       var source = clean(params.get("src") || params.get("source"), 24);
 
       var hasAppMeta = Boolean(appVersion || buildNumber || otaId || platform);
+      var helperEl = document.getElementById("inquiry-helper");
       var metaBanner = document.getElementById("app-meta-banner");
       var metaSummaryEl = document.getElementById("app-meta-summary");
       var topicEl = document.getElementById("inquiry-topic");
@@ -133,6 +147,17 @@
       var mailtoBtn = document.getElementById("inquiry-mailto-btn");
       var copyBtn = document.getElementById("inquiry-copy-btn");
       var copyStatusEl = document.getElementById("inquiry-copy-status");
+      var copyResetTimer = null;
+
+      if (hasAppMeta) {
+        if (helperEl) {
+          helperEl.textContent =
+            "아래 내용을 적고 버튼을 누르면 메일 앱이 열리며, 앱에서 전달된 앱 버전과 업데이트 정보가 자동으로 함께 첨부돼요.";
+        }
+        if (copyBtn) {
+          copyBtn.textContent = "문의 내용·버전 복사";
+        }
+      }
 
       if (source === "store_review" && topicEl) {
         topicEl.value = "일반 문의 · 의견";
@@ -146,10 +171,10 @@
           var otaLabel =
             otaId && otaId !== "embedded"
               ? otaId.slice(0, 8) + " (" + otaId + ")"
-              : "기본 번들 (embedded)";
-          lines.push("[앱 환경 정보 · 자동 첨부]");
+              : "기본 버전";
+          lines.push("[앱 버전과 업데이트 정보 · 자동 첨부]");
           lines.push("- 앱 버전: " + vLabel);
-          lines.push("- OTA ID: " + otaLabel);
+          lines.push("- 업데이트 정보: " + otaLabel);
           if (channel) lines.push("- 채널: " + channel);
           if (platform) lines.push("- 기기: " + platform);
         }
@@ -162,7 +187,7 @@
           shortParts.push("v" + appVersion + (buildNumber ? " (" + buildNumber + ")" : ""));
         }
         if (otaId) {
-          shortParts.push(otaId === "embedded" ? "기본 번들" : "OTA " + otaId.slice(0, 8));
+          shortParts.push(otaId === "embedded" ? "기본 버전" : "업데이트 " + otaId.slice(0, 8));
         }
         if (platform) shortParts.push(platform);
         metaSummaryEl.textContent = shortParts.join(" · ");
@@ -202,7 +227,12 @@
       syncMailtoHref();
 
       if (copyBtn) {
+        var defaultCopyLabel = copyBtn.textContent.trim();
         copyBtn.addEventListener("click", function () {
+          if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+            copyResetTimer = null;
+          }
           var payload = buildSubjectAndBody();
           var fullText =
             "받는 사람: developer.nsnm@gmail.com\n제목: " +
@@ -211,9 +241,18 @@
             payload.body;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(fullText).then(function () {
-              if (copyStatusEl) copyStatusEl.textContent = "문의 내용과 앱 버전 정보를 복사했어요.";
+              copyBtn.textContent = "복사 완료";
+              if (copyStatusEl) {
+                copyStatusEl.textContent = hasAppMeta
+                  ? "문의 내용과 앱 버전 정보를 복사했어요."
+                  : "문의 내용을 복사했어요.";
+              }
+              copyResetTimer = setTimeout(function () {
+                copyBtn.textContent = defaultCopyLabel;
+                copyResetTimer = null;
+              }, 3000);
             }).catch(function () {
-              if (copyStatusEl) copyStatusEl.textContent = "복사에 실패했어요. developer.nsnm@gmail.com으로 직접 보내 주세요.";
+              if (copyStatusEl) copyStatusEl.textContent = "복사하지 못했어요. developer.nsnm@gmail.com으로 직접 보내 주세요.";
             });
           } else if (copyStatusEl) {
             copyStatusEl.textContent = "브라우저에서 복사를 지원하지 않아요. developer.nsnm@gmail.com으로 보내 주세요.";
