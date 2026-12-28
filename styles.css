@@ -278,3 +278,122 @@ p {
   width: auto;
   display: block;
 }
+
+/* Support 1:1 Inquiry Box with auto-attached app version & OTA metadata */
+.inquiry-box {
+  background: var(--bg);
+  border: 1px solid rgba(35, 32, 29, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin: 18px 0 26px;
+}
+
+.inquiry-helper {
+  font-size: 13.5px;
+  color: var(--ink-500);
+  margin-bottom: 14px;
+}
+
+.meta-chip-box {
+  background: var(--sage-soft);
+  border: 1px solid rgba(47, 96, 64, 0.22);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.meta-chip-box[hidden] {
+  display: none;
+}
+
+.meta-chip-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sage-700);
+}
+
+.meta-chip-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-900);
+  word-break: break-all;
+}
+
+.inquiry-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-700);
+  margin-bottom: 6px;
+}
+
+.inquiry-select,
+.inquiry-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--ink-900);
+  background: var(--surface);
+  border: 1px solid var(--ink-300);
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-bottom: 14px;
+}
+
+.inquiry-textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.6;
+}
+
+.inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inquiry-btn-primary,
+.inquiry-btn-secondary {
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.inquiry-btn-primary {
+  background: #C93B1D;
+  color: #FFFFFF;
+  border: none;
+  flex: 1 1 200px;
+}
+
+.inquiry-btn-secondary {
+  background: var(--surface);
+  color: var(--ink-900);
+  border: 1px solid var(--ink-300);
+  flex: 1 1 160px;
+}
+
+.inquiry-btn-primary:hover,
+.inquiry-btn-secondary:hover {
+  opacity: 0.9;
+}
+
+.inquiry-status {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage-700);
+  min-height: 20px;
+}
