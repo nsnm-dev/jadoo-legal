@@ -3,9 +3,10 @@
   --surface: #FFFFFF;
   --ink-900: #23201D;
   --ink-700: #46423D;
-  --ink-500: #78736B;
+  --ink-500: #5C564F;
   --ink-300: #D5D0C7;
   --coral-500: #FF6442;
+  --coral-text: #B8351B;
   --coral-soft: #FFF2ED;
   --sage-700: #2F6040;
   --sage-soft: #EEF5F0;
@@ -84,7 +85,7 @@ html, body {
 .nav a:hover,
 .nav a.active {
   background: var(--coral-soft);
-  color: var(--coral-500);
+  color: var(--coral-text);
 }
 
 .container {
@@ -169,7 +170,7 @@ p {
 .summary-box strong {
   display: block;
   font-size: 13px;
-  color: var(--coral-500);
+  color: var(--coral-text);
   margin-bottom: 4px;
 }
 
@@ -206,7 +207,7 @@ p {
 
 .hub-link:hover {
   transform: translateY(-2px);
-  border-color: var(--coral-500);
+  border-color: var(--coral-text);
 }
 
 .hub-link h3 {

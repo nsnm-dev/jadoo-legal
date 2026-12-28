@@ -11,14 +11,15 @@
 
   --ink-900: #23201D;
   --ink-700: #46423D;
-  --ink-500: #78736B;
-  --ink-400: #A09B93;
+  --ink-500: #5C564F;
+  --ink-400: #5C564F;
 
   --coral-50: #FFF6F2;
   --coral-100: #FFF0EB;
   --coral-200: #FFDCD1;
   --coral-500: #FF6442;
-  --coral-600: #E84E2E;
+  --coral-600: #B8351B;
+  --coral-text: #B8351B;
 
   --sage-50: #F3FAF5;
   --sage-100: #EEF5F0;
@@ -26,7 +27,7 @@
   --sage-700: #265236;
 
   --ochre-100: #FFF6E5;
-  --ochre-700: #B57416;
+  --ochre-700: #92400E;
 
   --line-light: rgba(35, 32, 29, 0.06);
   --line: rgba(35, 32, 29, 0.09);
@@ -205,7 +206,7 @@ a {
   font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: -0.015em;
-  color: var(--coral-600);
+  color: var(--coral-text);
 }
 
 .section-kicker--sage {
@@ -262,7 +263,7 @@ a {
 }
 
 .hero-accent {
-  color: var(--coral-500);
+  color: var(--coral-text);
 }
 
 .hero-actions {
@@ -328,7 +329,7 @@ a {
 }
 
 .gallery-pill.active {
-  border-color: var(--coral-500);
+  border-color: var(--coral-text);
   background: var(--coral-50);
   color: var(--ink-900);
   box-shadow: 0 4px 14px rgba(255, 100, 66, 0.13);
@@ -339,7 +340,7 @@ a {
   height: 22px;
   border-radius: 50%;
   background: var(--coral-100);
-  color: var(--coral-600);
+  color: var(--coral-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -355,7 +356,7 @@ a {
 }
 
 .gallery-pill.active .pill-num {
-  background: var(--coral-500);
+  background: #C93B1D;
   color: #FFFFFF;
 }
 
@@ -433,9 +434,9 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  opacity: 0.56;
+  opacity: 0.92;
   transform: scale(0.91);
-  transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.24s ease;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
   cursor: pointer;
 }
 
@@ -518,7 +519,7 @@ a {
 
 .gallery-dot.active {
   width: 24px;
-  background: var(--coral-500);
+  background: #C93B1D;
 }
 
 .gallery-arrow {
@@ -642,7 +643,7 @@ a {
   height: 30px;
   border-radius: 10px;
   background: var(--coral-100);
-  color: var(--coral-600);
+  color: var(--coral-text);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Roboto", "Segoe UI", sans-serif;
   font-size: 0.8rem;
   font-weight: 800;
@@ -838,7 +839,7 @@ a {
 }
 
 .char-coming-badge svg {
-  color: var(--coral-500);
+  color: var(--coral-text);
   flex-shrink: 0;
 }
 
@@ -1037,7 +1038,7 @@ a {
 .faq-item[open] .faq-q::after {
   content: "−";
   background: var(--coral-100);
-  color: var(--coral-600);
+  color: var(--coral-text);
 }
 
 .faq-a {
@@ -1152,7 +1153,7 @@ a {
 }
 
 .footer-links a:hover {
-  color: var(--coral-600);
+  color: var(--coral-text);
   text-decoration: underline;
 }
 
