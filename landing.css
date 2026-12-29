@@ -274,15 +274,15 @@ section[id] {
 .hero {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 60px) 20px clamp(44px, 6vw, 80px);
+  padding: clamp(28px, 4.2vw, 52px) 20px clamp(44px, 6vw, 80px);
 }
 
 .hero-top {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px 28px;
-  margin-bottom: clamp(24px, 3.6vw, 36px);
+  gap: 16px 32px;
+  margin-bottom: clamp(18px, 2.4vw, 24px);
 }
 
 .hero-copy {
@@ -290,12 +290,13 @@ section[id] {
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+  gap: 10px;
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(26px, 1.4rem + 2.4vw, 48px);
-  line-height: 1.2;
+  font-size: clamp(26px, 1.45rem + 2.4vw, 48px);
+  line-height: 1.18;
   font-weight: 800;
   letter-spacing: -0.035em;
   color: var(--ink-900);
@@ -306,11 +307,114 @@ section[id] {
   color: var(--coral-text);
 }
 
+.hero-lead {
+  margin: 0;
+  font-size: clamp(15px, 0.9rem + 0.35vw, 17px);
+  line-height: 1.5;
+  color: var(--ink-700);
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.hero-lead strong {
+  color: var(--ink-900);
+  font-weight: 700;
+}
+
 .hero-actions {
   display: flex;
+  flex-direction: column;
   flex-shrink: 0;
+  align-items: flex-end;
+  gap: 2px;
+  margin: -14px -14px -6px 0;
+}
+
+.hero-cta-note {
+  margin: -6px 14px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-500);
+  letter-spacing: -0.01em;
+}
+
+.hero-proof-strip {
+  list-style: none;
+  margin: 0 0 clamp(22px, 3vw, 32px);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.hero-proof-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  min-width: 0;
+}
+
+.hero-proof-item + .hero-proof-item {
+  border-left: 1px solid var(--line-light);
+}
+
+.hero-proof-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
   align-items: center;
-  margin: -14px;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.hero-proof-icon--coral {
+  background: var(--coral-100);
+  color: var(--coral-text);
+}
+
+.hero-proof-icon--sage {
+  background: var(--sage-100);
+  color: var(--sage-700);
+}
+
+.hero-proof-icon--ochre {
+  background: var(--ochre-100);
+  color: var(--ochre-700);
+}
+
+.hero-proof-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hero-proof-text strong {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink-900);
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+.hero-proof-text span {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-500);
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.hero-mobile-cta {
+  display: none;
 }
 
 /* Gallery Filter Pills & Controls */
@@ -1224,16 +1328,49 @@ section[id] {
   }
   .hero-top {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
     margin-bottom: 16px;
   }
   .hero-copy {
-    align-items: center;
+    align-items: flex-start;
+    gap: 8px;
   }
   .hero-actions {
     display: none;
+  }
+  .hero-proof-strip {
+    grid-template-columns: 1fr;
+    margin-bottom: 14px;
+    border-radius: var(--radius-lg);
+  }
+  .hero-proof-item {
+    padding: 13px 15px;
+    gap: 11px;
+  }
+  .hero-proof-item + .hero-proof-item {
+    border-left: none;
+    border-top: 1px solid var(--line-light);
+  }
+  .hero-proof-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .hero-proof-text strong {
+    font-size: 15px;
+  }
+  .hero-proof-text span {
+    font-size: 13.5px;
+  }
+  .hero-mobile-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: -8px 0 16px;
+  }
+  .hero-mobile-cta .hero-cta-note {
+    margin: -6px 0 0;
   }
   .gallery-toolbar {
     flex-direction: column;
