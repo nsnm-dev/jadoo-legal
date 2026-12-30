@@ -327,16 +327,7 @@ section[id] {
   flex-direction: column;
   flex-shrink: 0;
   align-items: flex-end;
-  gap: 2px;
-  margin: -14px -14px -6px 0;
-}
-
-.hero-cta-note {
-  margin: -6px 14px 0;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-500);
-  letter-spacing: -0.01em;
+  margin: -14px -14px -14px 0;
 }
 
 .hero-proof-strip {
@@ -1367,10 +1358,7 @@ section[id] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: -8px 0 16px;
-  }
-  .hero-mobile-cta .hero-cta-note {
-    margin: -6px 0 0;
+    margin: -10px 0 12px;
   }
   .gallery-toolbar {
     flex-direction: column;
